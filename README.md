@@ -80,3 +80,7 @@ This project is community-run and not affiliated with **TCL Electronics**. Use a
 
 ---
 *Visit us on Telegram: [@tclupdates](https://t.me/tclupdates)*
+
+## 🌐 Download Troubleshooting (`ERR_CONNECTION_TIMED_OUT`)
+- Firmware links in [`docs/firmwares.md`](docs/firmwares.md) point directly to official TCL FOTA CDN mirrors (`eu-update.cedock.com` / `na-update.cedock.com`).
+- If a link times out or is blocked by your ISP/browser: disable browser **HTTPS-Only Mode** for `cedock.com` (official URLs use plain `http://`), try a different DNS/VPN region, or check the Telegram community mirror.
