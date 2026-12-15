@@ -1,31 +1,61 @@
 {
-    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": [
-        "config:recommended"
-    ],
-    "npmrc": "legacy-peer-deps=true",
-    "packageRules": [
-        {
-            "matchUpdateTypes": [
-                "major",
-                "minor",
-                "patch",
-                "pin",
-                "digest"
-            ],
-            "automerge": true,
-            "platformAutomerge": true,
-            "automergeType": "pr",
-            "automergeStrategy": "squash"
-        }
-    ],
-    "dependencyDashboard": {
-        "enabled": true
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "npmrc": "legacy-peer-deps=true",
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "automerge": true,
+      "platformAutomerge": true,
+      "automergeType": "pr",
+      "automergeStrategy": "squash"
     },
-    "rebaseWhen": "conflicted",
-    "internalChecksFilter": "strict",
-    "prCreation": "not-pending",
-    "labels": [
-        "dependencies"
-    ]
+    {
+      "description": "Group all FaserF/repo-template updates (workflows, scripts, frontend, README, issue templates) into one PR per release",
+      "matchManagers": [
+        "github-actions",
+        "custom.regex"
+      ],
+      "matchPackageNames": [
+        "/^FaserF\\/repo-template/"
+      ],
+      "groupName": "FaserF/repo-template",
+      "pinDigests": false,
+      "automerge": false,
+      "addLabels": [
+        "template-sync"
+      ]
+    }
+  ],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "rebaseWhen": "conflicted",
+  "internalChecksFilter": "strict",
+  "prCreation": "not-pending",
+  "labels": [
+    "dependencies"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track FaserF/repo-template release version in .github/template-sync.json",
+      "managerFilePatterns": [
+        "/^\\.github/template-sync\\.json$/"
+      ],
+      "matchStrings": [
+        "\"template_ref\":\\s*\"(?<currentValue>v[^\"]+)\""
+      ],
+      "depNameTemplate": "FaserF/repo-template",
+      "datasourceTemplate": "github-releases"
+    }
+  ]
 }
