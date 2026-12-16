@@ -1,0 +1,41 @@
+type: generic
+profile: full
+
+readme:
+  managed: false
+
+pages:
+  enabled: true
+  title: "TCL Discussion - Documentation"
+  tagline: "The official firmware documentation and technical guide for the TCL Discussion Telegram Community."
+  logo: "assets/logo.png"
+  favicon: "assets/favicon.png"
+  widgets:
+    telegram_auth: true
+    telegram_embed: true
+  extra_js:
+    - "javascripts/auth.js"
+    - "javascripts/banner.js"
+    - "javascripts/hash-navigation.js"
+    - "javascripts/telegram-widgets.js"
+
+openhands:
+  enabled: true
+  auto_triage: true
+  interactive_commands: true
+
+code_review:
+  enabled: true
+
+releases:
+  enabled: true
+
+permissions:
+  allow_collaborators: true
+  public_actions:
+    - review
+    - help
+  restricted_actions:
+    - resolve
+    - autofix
+    - pause
