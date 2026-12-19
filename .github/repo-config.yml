@@ -1,41 +1,52 @@
-type: generic
+type: python
 profile: full
-
 readme:
-  managed: false
-
+  managed: true
+  owner: FaserF
+  repo_name: TCL-Discussion-Telegram
+  title: TCL-Discussion-Telegram
+  tagline: MkDocs Material documentation site and automated TCL Smart TV firmware
+    tracker with Telegram channel broadcasts
+  docs_url: https://faserf.github.io/TCL-Discussion-Telegram/
+  banner:
+    mode: capsule
+  quick_links: true
+  show_support: true
+  show_agent_commands: true
 pages:
   enabled: true
-  title: "TCL Discussion - Documentation"
-  tagline: "The official firmware documentation and technical guide for the TCL Discussion Telegram Community."
-  logo: "assets/logo.png"
-  favicon: "assets/favicon.png"
+  title: TCL Discussion - Documentation
+  tagline: The official firmware documentation and technical guide for the TCL Discussion
+    Telegram Community.
+  logo: assets/logo.png
+  favicon: assets/favicon.png
   widgets:
     telegram_auth: true
     telegram_embed: true
   extra_js:
-    - "javascripts/auth.js"
-    - "javascripts/banner.js"
-    - "javascripts/hash-navigation.js"
-    - "javascripts/telegram-widgets.js"
-
+  - javascripts/auth.js
+  - javascripts/banner.js
+  - javascripts/hash-navigation.js
+  - javascripts/telegram-widgets.js
 openhands:
   enabled: true
   auto_triage: true
   interactive_commands: true
-
 code_review:
   enabled: true
-
 releases:
   enabled: true
-
 permissions:
   allow_collaborators: true
   public_actions:
-    - review
-    - help
+  - review
+  - help
   restricted_actions:
-    - resolve
-    - autofix
-    - pause
+  - resolve
+  - autofix
+  - pause
+deprecated: false
+sponsors:
+  enabled: true
+  github: FaserF
+  paypal: FaserF
