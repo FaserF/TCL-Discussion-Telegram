@@ -1,46 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* FaserF Design System v5.0.1 (vendored for zero-auth builds) */
+@import "./styles/faserf/faserf-tokens.css";
+@import "./styles/faserf/faserf-themes.css";
+@import "./styles/faserf/faserf-base.css";
+@import "./styles/faserf/faserf-ui-core.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-faserf-theme="dark"], [data-faserf-theme="dark"] *));
+
+/* @faserf/addon-ui Tailwind v4 @theme inline mapping + TCL brand tokens */
+@theme inline {
+  --color-bg: var(--faserf-bg);
+  --color-surface: var(--faserf-surface);
+  --color-surface-2: var(--faserf-surface-2);
+  --color-surface-3: var(--faserf-surface-3);
+  --color-overlay: var(--faserf-overlay);
+  --color-text: var(--faserf-text);
+  --color-text-muted: var(--faserf-text-muted);
+  --color-text-subtle: var(--faserf-text-subtle);
+  --color-border: var(--faserf-border);
+  --color-border-strong: var(--faserf-border-strong);
+  --color-accent: var(--faserf-accent);
+  --color-accent-hover: var(--faserf-accent-hover);
+  --color-accent-active: var(--faserf-accent-active);
+  --color-accent-soft: var(--faserf-accent-soft);
+  --color-on-accent: var(--faserf-on-accent);
+  --color-accent-text: var(--faserf-accent-text);
+  --color-ok: var(--faserf-ok);
+  --color-warn: var(--faserf-warn);
+  --color-err: var(--faserf-err);
+  --color-info: var(--faserf-info);
+  --color-tcl-dark: var(--faserf-bg);
+  --color-tcl-card: var(--faserf-surface);
+  --color-tcl-red: #e00109;
+  --color-tcl-accent: #ff4d4d;
+  --font-sans: var(--faserf-font-sans);
+  --font-mono: var(--faserf-font-mono);
+  --radius-xs: var(--faserf-radius-xs);
+  --radius-sm: var(--faserf-radius-sm);
+  --radius-md: var(--faserf-radius-md);
+  --radius-lg: var(--faserf-radius-lg);
+  --radius-xl: var(--faserf-radius-xl);
+  --radius-full: var(--faserf-radius-full);
+  --shadow-1: var(--faserf-shadow-1);
+  --shadow-2: var(--faserf-shadow-2);
+  --shadow-3: var(--faserf-shadow-3);
+  --shadow-4: var(--faserf-shadow-4);
+}
 
 :root {
   --tcl-red: #e00109;
   --tcl-accent: #ff4d4d;
 
-  /* Light Mode Defaults */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(0, 0, 0, 0.05);
-  --mesh-opacity: 0.05;
+  /* App aliases backed by FaserF v5 semantic tokens */
+  --bg-primary: var(--faserf-bg);
+  --bg-secondary: var(--faserf-surface);
+  --text-primary: var(--faserf-text);
+  --text-secondary: var(--faserf-text-muted);
+  --glass-bg: var(--faserf-glass-bg);
+  --glass-border: var(--faserf-glass-border);
+  --mesh-opacity: light-dark(0.05, 0.08);
 }
 
-.dark {
-  --bg-primary: #0f1014;
-  --bg-secondary: #16171d;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --glass-bg: rgba(22, 23, 29, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.04);
-  --mesh-opacity: 0.08;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.3s ease, color 0.3s ease;
+@layer base {
+  body {
+    background-color: var(--faserf-bg);
+    color: var(--faserf-text);
+    font-family: var(--faserf-font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--faserf-duration-base) var(--faserf-ease-standard),
+      color var(--faserf-duration-base) var(--faserf-ease-standard);
+  }
 }
 
 /* Background Mesh Gradient */
@@ -51,7 +82,7 @@ body {
   width: 100%;
   height: 100%;
   z-index: -1;
-  background-color: var(--bg-primary);
+  background-color: var(--faserf-bg);
   background-image:
     radial-gradient(at 0% 0%, rgba(224, 1, 9, var(--mesh-opacity)) 0px, transparent 50%),
     radial-gradient(at 100% 0%, rgba(255, 77, 77, calc(var(--mesh-opacity) * 0.7)) 0px, transparent 50%),
@@ -71,16 +102,17 @@ body {
 }
 
 .glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  background: var(--faserf-glass-bg);
+  backdrop-filter: var(--faserf-glass-blur);
+  -webkit-backdrop-filter: var(--faserf-glass-blur);
+  border: 1px solid var(--faserf-glass-border);
+  box-shadow: var(--faserf-shadow-2);
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #ff4d4d 0%, #e00109 100%);
+  background: linear-gradient(135deg, var(--tcl-accent) 0%, var(--tcl-red) 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -91,7 +123,7 @@ body {
 .btn-premium {
   position: relative;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all var(--faserf-duration-base) var(--faserf-ease-standard);
 }
 
 .btn-premium::after {
@@ -103,27 +135,9 @@ body {
   height: 200%;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
   transform: scale(0);
-  transition: transform 0.5s ease;
+  transition: transform 0.5s var(--faserf-ease-emphasized);
 }
 
 .btn-premium:hover::after {
   transform: scale(1);
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--glass-border);
-  border-radius: 5px;
-  border: 2px solid var(--bg-primary);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #2d2d35;
 }

@@ -1,2 +1,4 @@
+eco: app
+branch: main
 features:
   mermaid: true

@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
+  darkMode: ['class', '[data-faserf-theme="dark"]'],
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -8,12 +8,52 @@ export default {
   theme: {
     extend: {
       colors: {
+        bg: 'var(--faserf-bg)',
+        surface: {
+          DEFAULT: 'var(--faserf-surface)',
+          2: 'var(--faserf-surface-2)',
+          3: 'var(--faserf-surface-3)',
+        },
+        text: {
+          DEFAULT: 'var(--faserf-text)',
+          muted: 'var(--faserf-text-muted)',
+          subtle: 'var(--faserf-text-subtle)',
+        },
+        border: {
+          DEFAULT: 'var(--faserf-border)',
+          strong: 'var(--faserf-border-strong)',
+        },
+        accent: {
+          DEFAULT: 'var(--faserf-accent)',
+          hover: 'var(--faserf-accent-hover)',
+          active: 'var(--faserf-accent-active)',
+          soft: 'var(--faserf-accent-soft)',
+          text: 'var(--faserf-accent-text)',
+        },
         tcl: {
-          dark: '#050507',
-          card: '#1a1a1c',
+          dark: 'var(--faserf-bg)',
+          card: 'var(--faserf-surface)',
           red: '#e00109',
           accent: '#ff4d4d',
-        }
+        },
+      },
+      fontFamily: {
+        sans: ['var(--faserf-font-sans)'],
+        mono: ['var(--faserf-font-mono)'],
+      },
+      borderRadius: {
+        xs: 'var(--faserf-radius-xs)',
+        sm: 'var(--faserf-radius-sm)',
+        md: 'var(--faserf-radius-md)',
+        lg: 'var(--faserf-radius-lg)',
+        xl: 'var(--faserf-radius-xl)',
+        full: 'var(--faserf-radius-full)',
+      },
+      boxShadow: {
+        1: 'var(--faserf-shadow-1)',
+        2: 'var(--faserf-shadow-2)',
+        3: 'var(--faserf-shadow-3)',
+        4: 'var(--faserf-shadow-4)',
       },
     },
   },

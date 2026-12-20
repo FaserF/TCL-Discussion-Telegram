@@ -98,17 +98,6 @@ python scripts/fetch_firmwares.py
 
 ---
 
-## 🤝 Contributing
-We welcome contributions! The easiest way to help is to use the **"Edit this page"** button (:pencil2:) directly on the website.
-
-If you are a developer:
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/amazing-guide`).
-3. Commit your changes.
-4. Open a Pull Request.
-
----
-
 ## ⚖️ Legal Disclaimer
 This project is community-run and not affiliated with **TCL Electronics**. Use all firmware at your own risk.
 
@@ -142,7 +131,7 @@ pip install -e .
 
 </div>
 
-More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+More sponsorship options: [https://github.com/sponsors/FaserF](https://github.com/sponsors/FaserF)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
