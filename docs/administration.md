@@ -234,7 +234,7 @@ We have sections covering Wi-Fi issues (5G), the Gamebar feature, and tips on ho
 ---
 
 ### Internal Links
-- [View news.json](assets/news.json)
+- [View news.json](https://github.com/FaserF/TCL-Discussion-Telegram/blob/main/docs/assets/news.json)
 - [Workflow Code](https://github.com/FaserF/TCL-Discussion-Telegram/blob/main/.github/workflows/update-news.yml)
 
 </div>
