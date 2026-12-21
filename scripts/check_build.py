@@ -44,7 +44,7 @@ def validate_build(site_dir="site"):
         return False
 
     all_pass = True
-    for root, dirs, files in os.walk(site_dir):
+    for root, _dirs, files in os.walk(site_dir):
         for file in files:
             if file.endswith(".html"):
                 path = os.path.join(root, file)
