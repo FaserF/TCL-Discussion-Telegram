@@ -1,5 +1,10 @@
 type: python
 profile: full
+keep_local_workflows:
+- firmware-tracker.yml
+- preview.yml
+- scheduled-build.yml
+- update-news.yml
 readme:
   managed: true
   owner: FaserF
