@@ -39,11 +39,11 @@ We use a GitHub Actions workflow to update the news banner without touching the 
 
 ### 2. How it works
 
-- When you click "Run", the workflow updates `docs/assets/news.json`.
+* When you click "Run", the workflow updates `docs/assets/news.json`.
 
-- The website fetches this file instantly for every visitor.
+* The website fetches this file instantly for every visitor.
 
-- **Persistence:** If a user clicks "Close" on the banner, they won't see it again until you change the **Date**. The modern `banner.js` uses `localStorage` to remember the dismissal status based on the date string.
+* **Persistence:** If a user clicks "Close" on the banner, they won't see it again until you change the **Date**. The modern `banner.js` uses `localStorage` to remember the dismissal status based on the date string.
 
 ---
 
@@ -61,8 +61,8 @@ If a new TV model or chipset is released:
 
 ## :material-security: Safety & Community Reports
 
-- **Scam Alerts:** If a new Telegram scam and targeting the group is reported, use the **Banner** (see above) to push a warning immediately.
-- **Broken Links:** If the `@FirmwareTCLbot` is down or links are broken, update the banner to inform users while the dev team works on a fix.
+* **Scam Alerts:** If a new Telegram scam and targeting the group is reported, use the **Banner** (see above) to push a warning immediately.
+* **Broken Links:** If the `@FirmwareTCLbot` is down or links are broken, update the banner to inform users while the dev team works on a fix.
 
 ---
 
@@ -71,6 +71,7 @@ If a new TV model or chipset is released:
 The **Rose Bot** (@MissRose_bot) is our primary automation tool for moderation, filters, and welcome messages. This section explains how admins can interact with and configure the bot.
 
 ### 1. Connecting to the Bot
+
 To manage group settings privately or via the web dashboard, you must first connect your account:
 
 1.  **Start the Bot:** Message [@MissRose_bot](https://t.me/MissRose_bot) and press `/start`.
@@ -78,6 +79,7 @@ To manage group settings privately or via the web dashboard, you must first conn
 3.  **Confirm:** Rose will send you a PM with a button to confirm the connection. Once connected, you can send commands to her PM instead of the group, keeping the chat clean.
 
 ### 2. Management via Private Message (Recommended)
+
 While you can use commands in the group, we recommend managing settings via Private Messages to keep the public chat clean:
 
 1.  Use the `/connect` command as described above.
@@ -85,6 +87,7 @@ While you can use commands in the group, we recommend managing settings via Priv
 3.  The bot will apply those settings to the TCL Discussion Group automatically.
 
 ### 3. Core Admin Commands
+
 Here are the most common commands you'll need. You can find the full documentation at [missrose.org](https://missrose.org/guide/).
 
 | Command | Purpose | Official Guide |
@@ -115,6 +118,7 @@ Here are the most common commands you'll need. You can find the full documentati
 ---
 
 ## :material-robot: Telegram Welcome Message (Randomized)
+
 Copy this entire block. The `%%%` markers allow the bot to pick a random variation each time a new member joins.
 
 ```text
@@ -169,12 +173,15 @@ Remember: This is an English-only community. Please use the search function befo
 ---
 
 ## :material-filter-variant: Rose Bot Filters
+
 Use these commands to set up automatic responses for common questions. We use Rose's multi-trigger syntax to keep the group clean.
 
 **How to use:** Copy and paste these blocks directly into the Telegram group.
 
 ### 1. Firmware & Update Assistance
+
 Triggers when people ask about versions, changelogs, where to find software, or "can I update" questions.
+
 ```text
 /filter ("is my tv software outdated?", "where to look for firmware", "where to look for software", "where i can download", "software update for", "latest firmware", "latest version", "latest update", "what changes", "last update", "patch notes", "what is new", "change log", "what's new", changelog, "can i update", "any new update", "soft update", "new sw", "sw version", "firmware link", "google tv update", "android tv update")
 Looking for the latest firmware or wondering if your TV is up to date? 🚀
@@ -187,7 +194,9 @@ Check our **Firmware Database** for all chipsets and current versions. Also, kee
 ```
 
 ### 2. Installation & USB Troubleshooting
+
 Triggers for flashing, upgrading, and common USB recognition issues.
+
 ```text
 /filter ("how to install", "how to upgrade", "issues installing", "no file on usb", "how to flash", "flash firmware", "update via usb", "usb update", "install firmware", "how to update", "usb not found", "file not found")
 Need help installing a firmware update? 🛠
@@ -199,7 +208,9 @@ Whether you are using a Local Update (OTA) or an IMG file, our **Installation Ma
 ```
 
 ### 3. Downgrading & Shop Reset
+
 Triggers for safety-critical operations like rolling back or resetting specialized modes.
+
 ```text
 /filter (downgrade, "down grade", "reset shop", "shop reset", "go back to old", "roll back", "rollback", "previous version")
 Thinking about downgrading your software? ⚠️
@@ -211,6 +222,7 @@ Downgrading can be tricky and might require a **factory reset** or a **Shop Rese
 ```
 
 ### 4. Root, Bootloader & Custom ROMs
+
 ```text
 /filter (root, "unlock bootloader", "custom rom", "rooting")
 Interested in rooting your TCL TV? 🔓
@@ -221,7 +233,9 @@ Rooting allows for deeper customization but carries risks. Check our dedicated s
 ```
 
 ### 5. Technical Optimizations & Features
+
 Triggers for Performance, Gamebar, 5G Wi-Fi, and Play Store issues.
+
 ```text
 /filter ("speed up", country, gamebar, 5g, "play store shortcut", "playstore", "tv slow", "tv lagging", "high ping", "factory reset", "hard reset")
 Looking for specific features or optimizations? ⚡️
@@ -234,7 +248,8 @@ We have sections covering Wi-Fi issues (5G), the Gamebar feature, and tips on ho
 ---
 
 ### Internal Links
-- [View news.json](https://github.com/FaserF/TCL-Discussion-Telegram/blob/main/docs/assets/news.json)
-- [Workflow Code](https://github.com/FaserF/TCL-Discussion-Telegram/blob/main/.github/workflows/update-news.yml)
+
+* [View news.json](https://github.com/FaserF/TCL-Discussion-Telegram/blob/main/docs/assets/news.json)
+* [Workflow Code](https://github.com/FaserF/TCL-Discussion-Telegram/blob/main/.github/workflows/update-news.yml)
 
 </div>

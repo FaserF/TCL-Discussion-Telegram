@@ -13,7 +13,7 @@ TCL TV firmwares are hosted on AWS S3 / CloudFront infrastructure, routed throug
 
 ### 1.1 OTA ZIP Download URL Pattern
 
-```
+```text
 http://{region}-update.cedock.com/apps/resource2/{PlatformDir}/{FirmwareName}/FOTA-OTA/{FirmwareName}.{BuildNumber}.zip
 ```
 
@@ -36,7 +36,7 @@ http://{region}-update.cedock.com/apps/resource2/{PlatformDir}/{FirmwareName}/FO
 
 ### 1.3 Live-Confirmed Examples
 
-```
+```text
 http://eu-update.cedock.com/apps/resource2/V8R851T02/V8-R851T02-LF1V653/FOTA-OTA/V8-R851T02-LF1V653.019203.zip
 http://na-update.cedock.com/apps/resource2/V8R851T02/V8-R851T02-LF1V653/FOTA-OTA/V8-R851T02-LF1V653.019203.zip
 http://eu-update.cedock.com/apps/resource2/V8R41KT01/V8-R41KT01-LF1V343/FOTA-OTA/V8-R41KT01-LF1V343.008946.zip
@@ -51,7 +51,8 @@ Modern Chinese-region TCL / FFALCON TVs (e.g. `FF-CN-MT9653-R675C`, codename `tc
 
 * **TDP Upgrade Endpoint:** `https://tdp-o.api.leiniao.com/tdp-api/api/fms/v2/device/upgrade` (HTTPS POST, JSON payload with `project_id`, `platform`, `model`, `version`, `dnum`, authenticated via `TCL1-HMAC-SHA256`)
 * **CN FOTA CDN URL Pattern:**
-  ```
+
+  ```text
   https://file-fota-tv.api.leiniao.com/{YYYY}/{MM}/{DD}/{full|inc}/{shard2}/{hash10}/{FirmwareName}.zip
   ```
 
@@ -63,7 +64,7 @@ The `{BuildNumber}` (e.g. `019203`) is timestamp/compilation-based and assigned 
 
 In addition to `cedock.com`, TCL maintains a public file repository for service centers and software packages:
 
-```
+```text
 http://celesw.tcl.com/CSEU%20TV/Software/
 ```
 
@@ -189,14 +190,18 @@ In addition to `HUAN-Sign`, `SystemUpdate.apk` implements an AWS Signature V4-st
 1. **Header Sorting**: Sorted case-insensitive map of `xtcl-*`, `host`, and `content-type` headers.
 2. **Body Hash**: `Base64(SHA256(BodyBytes))`.
 3. **Canonical Request**:
-   ```
+
+   ```text
    {METHOD}\n{PATH}\n{QUERY}\n{SORTED_HEADERS_STRING}\n{BODY_HASH}
    ```
+
 4. **Canonical Request Hash**: `Base64(SHA256(CanonicalRequest))`
 5. **String to Sign**:
-   ```
+
+   ```text
    TCL1-HMAC-SHA256\n{TIMESTAMP}\n{CANONICAL_REQUEST_HASH}
    ```
+
 6. **Signature**: `Base64(HMAC-SHA256(AppKey, StringToSign))`
 
 ---
@@ -229,6 +234,6 @@ The core updater logic resides on the `product` partition:
 
 The project implements automated firmware monitoring via GitHub Actions:
 
-- **Script**: `scripts/fetch_firmwares.py` connects to `huan.tv` using the verified `HUAN-Sign` protocol.
-- **Cadence**: Scheduled daily every 24 hours at 06:00 German Time (04:00 UTC) via `.github/workflows/firmware-tracker.yml`.
-- **Output**: Generates `docs/firmwares.md` and `docs/assets/firmwares.json` for live status tracking.
+* **Script**: `scripts/fetch_firmwares.py` connects to `huan.tv` using the verified `HUAN-Sign` protocol.
+* **Cadence**: Scheduled daily every 24 hours at 06:00 German Time (04:00 UTC) via `.github/workflows/firmware-tracker.yml`.
+* **Output**: Generates `docs/firmwares.md` and `docs/assets/firmwares.json` for live status tracking.

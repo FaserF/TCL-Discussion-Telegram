@@ -16,9 +16,11 @@ Before performing a reset, you must first enter the hidden Service Menu:
 3.  Navigate to **Advanced Settings** > **Brightness Settings**.
 4.  Highlight the **Contrast** option (do not enter the adjustment slider).
 5.  While **Contrast** is highlighted, type the following code on your remote:
+
     ```text
     6 4 2 5
     ```
+
 6.  The **Service Menu** overlay will appear on the left side of your screen.
 
 !!! tip "No Number Buttons?"
@@ -31,19 +33,25 @@ Before performing a reset, you must first enter the hidden Service Menu:
 The `6425` Service Menu provides several key diagnostics and maintenance functions:
 
 ### 1. TV Running Time
+
 Displays the lifetime operating hours of the TV panel and motherboard. Useful for verifying whether a display was a store floor model.
 
 ### 2. Reset All
+
 A comprehensive system-wide data wipe. Recommended if your TV is sluggish or apps crash following a firmware update:
+
 - **Effect:** Erases user apps, accounts, and system caches.
 - **Procedure:** Highlight **Reset All** > press **Right Arrow** > confirm **OK**. The TV will wipe user data and restart.
 
 ### 3. Reset Shop
+
 A deep factory re-initialization that returns the TV to its out-of-the-box state:
+
 - **Effect:** Completely reinitializes the system storage partitions. **Mandatory** if your TV is stuck in "Retail / Shop Demo Mode".
 - **Procedure:** Highlight **Reset Shop** > press **Right Arrow** > confirm **OK**. The TV will shut down and reboot directly to the initial setup wizard.
 
 ### 4. Shutdown Config (Power Menu Toggle)
+
 Enables the full **Shut Down** choice when long-pressing the remote power button on Google TV (Android 14). Toggle this setting from `OFF` to **`ON`**.
 
 ---

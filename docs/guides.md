@@ -7,10 +7,12 @@ This page details the standard methods for updating, recovering, and configuring
 Before downloading any firmware, you **must** know your TV's Platform and Version. Installing firmware for the wrong platform can result in a non-functional TV.
 
 ### 1. Where to look
+
 On your TV, navigate to:
 **Settings** > **System** > **About** > **Product Information**.
 
 ### 2. Traditional Naming Convention
+
 Most TCL firmwares follow a long-string format. Take this example:
 `V8-T615T03-LF1V474.000418`
 
@@ -18,6 +20,7 @@ Most TCL firmwares follow a long-string format. Take this example:
 *   **Version:** the digits following the "V" (`V474`).
 
 ### 3. Modern Platform Naming (2025/2026 Format)
+
 Starting in recent firmware versions, TCL simplified the Platform part of the firmware name displayed in the TV menu. Use the table below to cross-reference TV menu IDs with their traditional platform names:
 
 | TV Menu ID | Traditional Platform | Chassis / SoC Family |
@@ -41,6 +44,7 @@ Starting in recent firmware versions, TCL simplified the Platform part of the fi
 There are two primary ways to update or recover a TCL TV. Choosing the right one depends on your goal (upgrade vs. recovery/downgrade).
 
 ### 1. Local Update (OTA) Update
+
 **Best for:** Standard version upgrades where you want to keep your data.
 
 *   **File Format:** `.zip`
@@ -48,6 +52,7 @@ There are two primary ways to update or recover a TCL TV. Choosing the right one
 *   **Process:** Performed via the **System Update > Local Update** menu.
 
 ### 2. IMG / PKG Flash
+
 **Best for:** Downgrading, unbricking, recovering from bootloops, or performing a clean system reset.
 
 *   **File Format:** `.img`, `.pkg`, or unzipped recovery package.
@@ -56,7 +61,7 @@ There are two primary ways to update or recover a TCL TV. Choosing the right one
 
 !!! warning "Downgrade Rules"
     Normally, a **downgrade** should only be done using **IMG/PKG** firmware.
-    
+
     *   **Project ID Whitelist:** Never flash an IMG/PKG firmware older than your TV model's release or factory version. Doing so will result in a **black screen** because the older firmware lacks your model's Project ID.
     *   **Realtek Exception:** On older **Realtek** hardware running **Android 11 or earlier**, forced OTA zip installation via the power button method was possible, but on Android 12 and 14 all downgrades require full IMG/PKG files.
 
@@ -86,7 +91,7 @@ There are two primary ways to update or recover a TCL TV. Choosing the right one
 3. Plug the USB drive into the TV.
 4. Unplug the TV's power cord from the wall outlet.
 5. **Press and hold the physical Power Button** on the TV:
-    - Located directly under the front TCL logo, or on the rear/side as a button or joystick.
+    * Located directly under the front TCL logo, or on the rear/side as a button or joystick.
 6. While continuing to hold the power button, plug the TV back into power.
 7. Keep holding the button for 10–15 seconds until the flashing blue "Software Update" screen appears, then release.
 8. Allow the flashing process to reach 100% and restart automatically.
@@ -137,9 +142,11 @@ If your screen remains black after a mainboard replacement or accidental Project
 
 1. Turn the TV **ON**.
 2. On your remote control, sequentially dial:
+
    ```text
    0 6 2 5 9 8
    ```
+
 3. Press **`MENU`** (or **`OK`** on some remotes).
 4. Type your TV's original **`Project ID`** (1 to 6 digits, e.g., `10188` or `5456`).
 5. Wait 5–10 seconds; the TV will automatically reinitialize the display panel and reboot with the correct screen configuration.
@@ -154,4 +161,4 @@ If your screen remains black after a mainboard replacement or accidental Project
     3. Ensure the file is at the root of the USB drive (no nested folders).
     4. **Cold restart trick:** With the USB plugged into the TV, hold the power button on the remote for 5 seconds to select Shutdown (or unplug from the wall for 1 minute), then power the TV back on so the OS mounts the USB storage upon boot.
 *   **Stuck on Logo / Bootloop:**
-    - Perform a forced IMG/PKG flash using the hardware power button cold boot procedure described above. OTA files cannot recover a bootloop.
+    * Perform a forced IMG/PKG flash using the hardware power button cold boot procedure described above. OTA files cannot recover a bootloop.

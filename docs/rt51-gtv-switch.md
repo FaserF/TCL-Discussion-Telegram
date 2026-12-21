@@ -2,12 +2,13 @@
 
 Users with the **R51MT02** platform (traditionally running Android TV) have the unique option to switch their operating system to **Google TV** by using the firmware designed for the **R51MT05** platform.
 
-### :material-swap-horizontal: The Concept
+## :material-swap-horizontal: The Concept
+
 The hardware in R51MT02 and R51MT05 models is compatible enough that the R51MT05 Google TV firmware can be run on R51MT02 devices. This allows legacy Android TV users to enjoy the modern Google TV interface.
 
 ---
 
-### :material-alert: Critical Requirements
+## :material-alert: Critical Requirements
 
 1.  **IMG Method ONLY:** You **cannot** perform this switch using a `.zip` (Local Update (OTA)) file. Because you are changing the underlying OS structure, a full [IMG Flashing Procedure](guides.md#how-to-flash-img-pkg-recovery-downgrade) is mandatory.
 2.  **Full Data Wipe:** Flashing an IMG file will **erase all your apps, accounts, and settings**. Ensure you have backed up any necessary information.
@@ -15,7 +16,7 @@ The hardware in R51MT02 and R51MT05 models is compatible enough that the R51MT05
 
 ---
 
-### :material-step-forward: How to Switch
+## :material-step-forward: How to Switch
 
 1.  **Download:** Obtain a stable **R51MT05** IMG firmware file (e.g., V5xx or newer).
 2.  **Prepare USB:** Format a USB drive to FAT32 and copy the `.pkg` or `.img` file to the root.
@@ -31,7 +32,8 @@ The hardware in R51MT02 and R51MT05 models is compatible enough that the R51MT05
 
 ---
 
-### Related Links
+## Related Links
+
 - [Installation Guides](guides.md)
 - [Chipset Database](chipsets.md)
 - [Frequently Asked Questions](faq.md)

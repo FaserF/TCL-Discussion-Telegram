@@ -7,11 +7,14 @@ The information, firmware links, and technical guides provided on this hub and o
 To maintain the integrity of our support system and ensure users always have access to the most up-to-date and verified information, we enforce the following rules:
 
 ### 1. Direct Credits Required
+
 You are **not permitted** to repost firmware links, update files, or technical instructions from our group/channel to other platforms (Telegram, Discord, Forums, or Websites) without:
+
 - **Explicit Links:** You must provide a clear, clickable link back to the original post in our [Telegram Channel](https://t.me/tclupdates) or [Group](https://t.me/tclupdates_discussion).
 - **Attribution:** Clearly state that the information was sourced from the **TCL Firmware Discussion Community**.
 
 ### 2. No Mirroring
+
 We discourage mirroring our files on third-party cloud storage. Our links are verified and scanned for safety; third-party mirrors cannot be guaranteed by our administration team.
 
 ---

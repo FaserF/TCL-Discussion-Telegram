@@ -4,6 +4,7 @@ hide:
   - toc
 ---
 # TCL Discussion Telegram Documentation { .hero-title }
+
 ## Group Documentation { .hero-subtitle }
 
 The community-driven technical hub for the **TCL Discussion** Telegram group. Find verified download links, installation guides, and support from experienced users.
@@ -48,6 +49,7 @@ Identify your platform (SoC) and find its North American or European equivalent 
 Flashing a TV is a low-level operation. Precision is required to avoid bricking your hardware.
 
 ### Preparation Checklist
+
 *   **USB Drive:** Formatted to **FAT32** (MBR partition table).
 *   **Port Selection:** For best stability, use the **USB 2.0** slot (usually white/black). **Note:** T653 firmware may require a **USB 3.0** port.
 *   **Source:** Only use files from verified community links or official TCL support.
@@ -56,6 +58,7 @@ Flashing a TV is a low-level operation. Precision is required to avoid bricking 
 ---
 
 ### Credits
+
 This project is maintained by volunteers from the TCL Telegram community. Learn more about our [Volunteer Status & Lack of Affiliation](community.md). A huge thank you to the **Admins and Moderators** who dedicate their time to verifying firmware and helping users.
 
 ---
@@ -72,14 +75,14 @@ Real-time support and technical discussions with volunteer enthusiasts.
 
 ---
 **Group Rules:**
+
 1. English language **ONLY**.
 2. **Search** for download links using the button in the top bar.
 3. Provide your **Chipset + Version** (or full firmware string) when asking for help.
 4. Always check the search history before posting new questions.
 5. No spam, swearing, insults, or advertising.
+
 </div>
-
-
 
 <div class="feature-card" markdown="1">
 ### :material-bullhorn: Firmware Update Channel
