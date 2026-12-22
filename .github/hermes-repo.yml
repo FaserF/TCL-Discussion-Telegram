@@ -1,0 +1,6 @@
+file_size_check:
+  exempt_files:
+    - "docs/assets/firmwares.json"
+    - "docs/firmwares.md"
+    - "scripts/firmware_tracker/cn_client.py"
+    - "scripts/firmware_tracker/extractor.py"
