@@ -1,0 +1,10 @@
+line_limit:
+  exclude:
+  - path: docs/assets/firmwares.json
+    reason: legacy pre-v8 file pending modular split
+  - path: docs/firmwares.md
+    reason: legacy pre-v8 file pending modular split
+  - path: scripts/firmware_tracker/cn_client.py
+    reason: legacy pre-v8 file pending modular split
+  - path: scripts/firmware_tracker/extractor.py
+    reason: legacy pre-v8 file pending modular split
