@@ -1,6 +1,6 @@
-file_size_check:
-  exempt_files:
-    - "docs/assets/firmwares.json"
-    - "docs/firmwares.md"
-    - "scripts/firmware_tracker/cn_client.py"
-    - "scripts/firmware_tracker/extractor.py"
+line_limit:
+  exclude:
+    - path: docs/assets/firmwares.json
+      reason: Auto-generated firmware catalog JSON updated by firmware-tracker workflow
+    - path: docs/firmwares.md
+      reason: Auto-generated firmware catalog page updated by firmware-tracker workflow

@@ -88,16 +88,16 @@ While you can use commands in the group, we recommend managing settings via Priv
 
 ### 3. Core Admin Commands
 
-Here are the most common commands you'll need. You can find the full documentation at [missrose.org](https://missrose.org/guide/).
+Here are the most common commands you'll need. You can find the full documentation at [missrose.org](https://missrose.org/docs/).
 
 | Command | Purpose | Official Guide |
 | :--- | :--- | :--- |
-| `/rules` | View or edit the group rules. | [Rules Guide](https://missrose.org/guide/rules/) |
-| `/setwelcome` | Update the randomized welcome msg. | [Notes/Welcome](https://missrose.org/guide/notes/) |
-| `/filter` | Add a new keyword trigger. | [Filters Guide](https://missrose.org/guide/filters/) |
-| `/locks` | View or modify locked media/message types. | [Locks Guide](https://missrose.org/guide/locks/) |
-| `/antiflood` | View or adjust flood control limits. | [Antiflood Guide](https://missrose.org/guide/antiflood/) |
-| `/config` | Access the general bot configuration. | [General Setup](https://missrose.org/guide/getting-started/) |
+| `/rules` | View or edit the group rules. | [Rules Guide](https://missrose.org/docs/) |
+| `/setwelcome` | Update the randomized welcome msg. | [Notes/Welcome](https://missrose.org/docs/notes/) |
+| `/filter` | Add a new keyword trigger. | [Filters Guide](https://missrose.org/docs/filters/) |
+| `/locks` | View or modify locked media/message types. | [Locks Guide](https://missrose.org/docs/) |
+| `/antiflood` | View or adjust flood control limits. | [Antiflood Guide](https://missrose.org/docs/) |
+| `/config` | Access the general bot configuration. | [General Setup](https://missrose.org/docs/getting-started/) |
 | `/adminlist` | See all authorized group admins. | — |
 
 ### 4. Active Bot Settings & Rules

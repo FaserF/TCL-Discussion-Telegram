@@ -22,4 +22,4 @@ Because we are not TCL employees and do not have access to internal roadmaps, we
 4.  **Major OS Updates:** We do NOT know if or when a specific chipset will receive a major Android/Google TV version update (e.g., from Android 11 to 12).
 
 !!! info "Official Support"
-    If you require official assistance, hardware repairs, or guaranteed support, please contact the **[Official TCL Support](https://www.tcl.com/global/en/support)** in your specific region.
+    If you require official assistance, hardware repairs, or guaranteed support, please contact the **[Official TCL Support](https://www.tcl.com/global/en/choose-country)** in your specific region.

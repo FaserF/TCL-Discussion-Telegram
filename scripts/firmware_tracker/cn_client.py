@@ -17,31 +17,18 @@ from datetime import UTC, datetime
 from typing import Any
 from urllib.parse import urlparse
 
+from .cn_url_utils import (
+    inspect_manual_firmware_url as inspect_manual_firmware_url,
+    parse_firmware_url as parse_firmware_url,
+    validate_firmware_url as validate_firmware_url,
+)
 from .config import (
     CN_KNOWN_PROJECTS,
     CN_TDP_ENDPOINT,
-    OFFICIAL_CDN_DOMAIN_SUFFIXES,
-    OFFICIAL_CDN_EXACT_HOSTS,
     TV_APP_IDS,
     TV_APP_KEYS,
     TV_FOTA_HOSTS,
     TV_FOTA_PATH,
-)
-from .models import classify_firmware_release
-
-_LEINIAO_PATH_RE = re.compile(
-    r"^/(?P<year>\d{4})/(?P<month>\d{2})/(?P<day>\d{2})/"
-    r"(?P<kind>full|inc|incr|diff|ota|pkg|img)/"
-    r"[0-9a-fA-F]+/[0-9a-fA-F]+/"
-    r"(?P<filename>V8-[A-Z0-9]+-[A-Z0-9]+(?:\.\d+)?\.(?:zip|pkg|img|bin))$",
-    re.IGNORECASE,
-)
-_FW_FILENAME_RE = re.compile(
-    r"^(?P<version>V8-(?P<platform>[A-Z0-9]+)-[A-Z0-9]+)"
-    r"(?:\.(?P<build_number>\d{4,8}))?"
-    r"(?:_(?P<pkg_tag>PKG|IMG))?"
-    r"\.(?P<ext>zip|pkg|img|bin)$",
-    re.IGNORECASE,
 )
 
 
@@ -151,21 +138,14 @@ def _format_size_str(raw_size: str | int | None) -> str:
     return txt
 
 
-def parse_huan_upgrade_response(
-    xml_bytes: bytes, region: str = "cn"
-) -> dict[str, Any] | None:
+def parse_huan_upgrade_response(xml_bytes: bytes, region: str = "cn") -> dict[str, Any] | None:
     """Parses both <upgradeIncrResponse> and legacy <response> XML payloads."""
     try:
         root = ET.fromstring(xml_bytes)
     except ET.ParseError:
         return None
 
-    state = (
-        root.findtext(".//state")
-        or root.findtext(".//errorcode")
-        or root.findtext(".//status")
-        or "0"
-    ).strip()
+    state = (root.findtext(".//state") or root.findtext(".//errorcode") or root.findtext(".//status") or "0").strip()
     if state not in ("0000", "0", "200", "SUCCESS", ""):
         return None
 
@@ -178,38 +158,18 @@ def parse_huan_upgrade_response(
     if not version or version.strip().endswith("-LF1V001"):
         return None
 
-    file_url = (
-        root.findtext(".//file_url")
-        or root.findtext(".//fileurl")
-        or root.findtext(".//url")
-        or ""
-    ).strip()
+    file_url = (root.findtext(".//file_url") or root.findtext(".//fileurl") or root.findtext(".//url") or "").strip()
     if not file_url and not root.findtext(".//version") and not root.findtext(".//target_version"):
         return None
 
     package_size = _format_size_str(
-        root.findtext(".//file_size")
-        or root.findtext(".//filesize")
-        or root.findtext(".//size")
+        root.findtext(".//file_size") or root.findtext(".//filesize") or root.findtext(".//size")
     )
-    md5_val = (
-        root.findtext(".//md5")
-        or root.findtext(".//file_md5")
-        or root.findtext(".//filemd5")
-        or None
-    )
+    md5_val = root.findtext(".//md5") or root.findtext(".//file_md5") or root.findtext(".//filemd5") or None
     rel_date = (
-        root.findtext(".//release_date")
-        or root.findtext(".//releasedate")
-        or root.findtext(".//date")
-        or "—"
+        root.findtext(".//release_date") or root.findtext(".//releasedate") or root.findtext(".//date") or "—"
     ).strip()
-    changelog = (
-        root.findtext(".//description")
-        or root.findtext(".//changelog")
-        or root.findtext(".//note")
-        or None
-    )
+    changelog = root.findtext(".//description") or root.findtext(".//changelog") or root.findtext(".//note") or None
     if changelog and changelog.strip() in ("成功", "success", "ok"):
         changelog = None
 
@@ -271,9 +231,7 @@ def query_huan_cn_fota(
         "HUAN-Timestamp": ts,
         "HUAN-Sign": sign,
     }
-    req = urllib.request.Request(
-        url, data=xml_body.encode("utf-8"), headers=headers, method="POST"
-    )
+    req = urllib.request.Request(url, data=xml_body.encode("utf-8"), headers=headers, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return parse_huan_upgrade_response(resp.read(), region="cn")
@@ -304,14 +262,10 @@ def compute_tcl1_hmac_sha256(
     headers_str = "\n".join(f"{k}:{relevant[k]}" for k in sorted_keys)
     body_hash = base64.b64encode(hashlib.sha256(body_bytes).digest()).decode("ascii")
     canonical = f"{method.upper()}\n{path}\n{query}\n{headers_str}\n{body_hash}"
-    canonical_hash = base64.b64encode(
-        hashlib.sha256(canonical.encode("utf-8")).digest()
-    ).decode("ascii")
+    canonical_hash = base64.b64encode(hashlib.sha256(canonical.encode("utf-8")).digest()).decode("ascii")
     string_to_sign = f"TCL1-HMAC-SHA256\n{timestamp}\n{canonical_hash}"
     sig = base64.b64encode(
-        hmac.new(
-            app_key.encode("utf-8"), string_to_sign.encode("utf-8"), hashlib.sha256
-        ).digest()
+        hmac.new(app_key.encode("utf-8"), string_to_sign.encode("utf-8"), hashlib.sha256).digest()
     ).decode("ascii")
     return signed_headers, sig
 
@@ -361,16 +315,12 @@ def query_leiniao_tdp(
         headers["XTCL-App"] = app_val
         headers["XTCL-Timestamp"] = ts
         headers["XTCL-nonce"] = nonce
-        signed_hdrs, sig = compute_tcl1_hmac_sha256(
-            "POST", parsed_ep.path, "", headers, body_bytes, key_val, ts
-        )
+        signed_hdrs, sig = compute_tcl1_hmac_sha256("POST", parsed_ep.path, "", headers, body_bytes, key_val, ts)
         headers["XTCL-Authorization"] = (
             f"TCL1-HMAC-SHA256 Credential={app_val},SignedHeaders={signed_hdrs},Signature={sig}"
         )
 
-    req = urllib.request.Request(
-        CN_TDP_ENDPOINT, data=body_bytes, headers=headers, method="POST"
-    )
+    req = urllib.request.Request(CN_TDP_ENDPOINT, data=body_bytes, headers=headers, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             raw = json.loads(resp.read().decode("utf-8"))
@@ -384,18 +334,8 @@ def query_leiniao_tdp(
         return None
 
     data = raw.get("data") if isinstance(raw.get("data"), dict) else raw
-    ver = (
-        data.get("version")
-        or data.get("targetVersion")
-        or data.get("target_version")
-        or data.get("fwVersion")
-    )
-    file_url = (
-        data.get("file_url")
-        or data.get("url")
-        or data.get("downloadUrl")
-        or data.get("download_url")
-    )
+    ver = data.get("version") or data.get("targetVersion") or data.get("target_version") or data.get("fwVersion")
+    file_url = data.get("file_url") or data.get("url") or data.get("downloadUrl") or data.get("download_url")
     if not ver and isinstance(file_url, str):
         parsed_u = parse_firmware_url(file_url)
         if parsed_u:
@@ -404,20 +344,14 @@ def query_leiniao_tdp(
         return None
 
     pkg_type = "Full OTA (ZIP)"
-    if isinstance(file_url, str) and (
-        "/inc/" in file_url or "/incr/" in file_url or "/diff/" in file_url
-    ):
+    if isinstance(file_url, str) and ("/inc/" in file_url or "/incr/" in file_url or "/diff/" in file_url):
         pkg_type = "Incremental OTA"
 
-    parsed_url_info = (
-        parse_firmware_url(file_url) if isinstance(file_url, str) else None
-    )
+    parsed_url_info = parse_firmware_url(file_url) if isinstance(file_url, str) else None
     return {
         "version": str(ver).strip(),
         "file_url": str(file_url).strip() if file_url else None,
-        "package_size": _format_size_str(
-            data.get("file_size") or data.get("fileSize") or data.get("size")
-        ),
+        "package_size": _format_size_str(data.get("file_size") or data.get("fileSize") or data.get("size")),
         "release_date": str(
             data.get("release_date")
             or data.get("releaseDate")
@@ -425,134 +359,7 @@ def query_leiniao_tdp(
         ).strip(),
         "md5": (data.get("md5") or data.get("fileMd5") or None),
         "changelog": data.get("description") or data.get("changelog") or None,
-        "build_number": (
-            parsed_url_info["build_number"] if parsed_url_info else ""
-        ),
+        "build_number": (parsed_url_info["build_number"] if parsed_url_info else ""),
         "release_type": pkg_type,
         "region": "cn",
     }
-
-
-def _is_official_cdn_host(host: str) -> bool:
-    host_l = (host or "").strip().lower().split(":")[0]
-    if not host_l:
-        return False
-    if host_l in OFFICIAL_CDN_EXACT_HOSTS:
-        return True
-    return any(host_l.endswith(sfx) for sfx in OFFICIAL_CDN_DOMAIN_SUFFIXES)
-
-
-def validate_firmware_url(url: str) -> bool:
-    """
-    Validates that a manually entered firmware URL uses http/https, points to an
-    official TCL / Leiniao / Cedock CDN domain, and ends with a firmware package.
-    """
-    return parse_firmware_url(url) is not None
-
-
-def parse_firmware_url(url: str) -> dict[str, Any] | None:
-    """
-    Parses and validates an official TCL firmware download URL (CN Leiniao FOTA,
-    Global Cedock CDN, or celesw.tcl.com service archive).
-    """
-    raw = (url or "").strip()
-    if not raw:
-        return None
-    parsed = urlparse(raw)
-    if parsed.scheme not in ("http", "https") or not _is_official_cdn_host(
-        parsed.netloc
-    ):
-        return None
-
-    host = parsed.netloc.lower()
-    path = parsed.path or ""
-    filename = path.rsplit("/", 1)[-1]
-    fw_match = _FW_FILENAME_RE.match(filename)
-    if not fw_match:
-        return None
-
-    version = fw_match.group("version").upper()
-    platform = fw_match.group("platform").upper()
-    build_number = fw_match.group("build_number") or ""
-    pkg_tag = (fw_match.group("pkg_tag") or "").upper()
-    ext = fw_match.group("ext").lower()
-
-    region = "EU"
-    release_date = "—"
-    release_type = "Full OTA (ZIP)"
-    if ext in ("pkg", "img", "bin") or pkg_tag in ("PKG", "IMG") or "/FOTA-IMG/" in path:
-        release_type = "IMG / PKG Recovery"
-
-    if host.endswith(".api.leiniao.com"):
-        region = "CN"
-        m_cn = _LEINIAO_PATH_RE.match(path)
-        if m_cn:
-            release_date = f"{m_cn.group('year')}-{m_cn.group('month')}-{m_cn.group('day')}"
-            kind = m_cn.group("kind").lower()
-            if kind in ("inc", "incr", "diff"):
-                release_type = "Incremental OTA"
-            elif kind in ("pkg", "img"):
-                release_type = "IMG / PKG Recovery"
-    elif host.startswith("na-") or host.startswith("na."):
-        region = "NA"
-    elif host.startswith("as-") or host.startswith("as."):
-        region = "AS"
-
-    rel_cat, is_test = classify_firmware_release(version, release_type, "")
-    return {
-        "url": raw,
-        "host": host,
-        "region": region,
-        "is_cn": region == "CN",
-        "platform": platform,
-        "version": version,
-        "build_number": build_number,
-        "filename": filename,
-        "release_date": release_date,
-        "release_type": release_type,
-        "release_category": rel_cat,
-        "is_test_release": is_test,
-    }
-
-
-def inspect_manual_firmware_url(
-    url: str, timeout: float = 3.0
-) -> dict[str, Any] | None:
-    """
-    Validates a manually supplied firmware URL, probes HTTP HEAD for size/date,
-    and inspects ZIP metadata via HTTP Range requests when applicable.
-    """
-    from .extractor import fetch_remote_zip_metadata_range
-
-    parsed = parse_firmware_url(url)
-    if not parsed:
-        return None
-
-    result = dict(parsed)
-    result["package_size"] = "—"
-    result["extracted_details"] = None
-
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        "Accept": "*/*",
-        "Connection": "close",
-    }
-    try:
-        req = urllib.request.Request(parsed["url"], headers=headers, method="HEAD")
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if resp.status in (200, 206):
-                cl = resp.headers.get("Content-Length")
-                if cl and cl.isdigit():
-                    result["package_size"] = _format_size_str(int(cl))
-                lm = resp.headers.get("Last-Modified")
-                if lm and result["release_date"] == "—":
-                    result["release_date"] = lm
-    except Exception:
-        pass
-
-    if parsed["filename"].lower().endswith(".zip"):
-        ext = fetch_remote_zip_metadata_range(parsed["url"], timeout=timeout)
-        if ext is not None:
-            result["extracted_details"] = ext
-
-    return result
