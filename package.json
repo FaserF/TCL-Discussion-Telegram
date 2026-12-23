@@ -10,6 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@faserf/addon-ui": "^8.0.0",
+    "@faserf/tokens": "^8.0.0",
+    "@faserf/ui-core": "^8.0.0",
     "@tailwindcss/postcss": "^4.3.1",
     "clsx": "^2.1.1",
     "motion": "^15.0.0",

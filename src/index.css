@@ -1,8 +1,8 @@
-/* FaserF Design System v5.0.1 (vendored for zero-auth builds) */
-@import "./styles/faserf/faserf-tokens.css";
-@import "./styles/faserf/faserf-themes.css";
-@import "./styles/faserf/faserf-base.css";
-@import "./styles/faserf/faserf-ui-core.css";
+/* FaserF Design System v8 (@faserf/tokens + @faserf/ui-core) */
+@import "@faserf/tokens/tokens.css";
+@import "@faserf/tokens/themes.css";
+@import "@faserf/tokens/base.css";
+@import "@faserf/ui-core/styles.css";
 
 @import "tailwindcss";
 
