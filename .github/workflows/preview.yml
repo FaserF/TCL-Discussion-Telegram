@@ -31,7 +31,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Build Site
-        run: mkdocs build --strict
+        run: if [ -f mkdocs.yml ]; then mkdocs build --strict; else echo "No mkdocs.yml; skipping docs preview"; fi
 
       - name: Deploy Preview
         uses: rossjrw/pr-preview-action@v1
