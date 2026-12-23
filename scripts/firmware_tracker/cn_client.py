@@ -17,11 +17,9 @@ from datetime import UTC, datetime
 from typing import Any
 from urllib.parse import urlparse
 
-from .cn_url_utils import (
-    inspect_manual_firmware_url as inspect_manual_firmware_url,
-    parse_firmware_url as parse_firmware_url,
-    validate_firmware_url as validate_firmware_url,
-)
+from .cn_url_utils import inspect_manual_firmware_url as inspect_manual_firmware_url
+from .cn_url_utils import parse_firmware_url as parse_firmware_url
+from .cn_url_utils import validate_firmware_url as validate_firmware_url
 from .config import (
     CN_KNOWN_PROJECTS,
     CN_TDP_ENDPOINT,
