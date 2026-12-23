@@ -85,7 +85,7 @@ def parse_ota_metadata_text(raw_text: str) -> ExtractedBuildDetails:
             ts_formatted = dt.strftime("%b %d, %Y")
             if sec_patch == "—":
                 sec_patch = dt.strftime("%Y-%m-05")
-        except ValueError, OSError:
+        except (ValueError, OSError):
             pass
 
     sdk_val: int | None = None
