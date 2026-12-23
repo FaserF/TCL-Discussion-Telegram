@@ -10,8 +10,8 @@ from unittest.mock import MagicMock, patch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from firmware_tracker import alerts, parser
-from firmware_tracker.models import ExtractedBuildDetails, PlatformEntry
+from firmware_tracker import alerts, parser  # noqa: E402
+from firmware_tracker.models import ExtractedBuildDetails, PlatformEntry  # noqa: E402
 
 
 def _sample_entry(is_test: bool = False) -> PlatformEntry:
