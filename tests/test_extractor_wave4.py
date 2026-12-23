@@ -13,7 +13,7 @@ from unittest.mock import MagicMock, patch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from firmware_tracker import extractor
+from firmware_tracker import extractor  # noqa: E402
 
 
 def _make_zip_with_metadata(text: str) -> bytes:
