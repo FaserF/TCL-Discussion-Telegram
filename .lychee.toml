@@ -1,0 +1,4 @@
+exclude = [
+  "^https?://(eu|na|as)-update\\.cedock\\.com/",
+  "^https://file-fota-tv\\.api\\.leiniao\\.com/",
+]

@@ -300,7 +300,7 @@ def write_markdown(
 
         lines += [
             f'<a id="platform-{e.platform.lower()}"></a>',
-            f"#### {e.family_name} (`{e.latest_firmware}`)",
+            f"### {e.family_name} (`{e.latest_firmware}`)",
             f"- **Platform Identifier**: `{e.platform}`"
             + (
                 f" (Alternative ID: `{e.alt_platform_id}`)"
