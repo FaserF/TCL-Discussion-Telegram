@@ -1,3 +1,4 @@
+// @allow-responsive-stacking
 import React from 'react';
 import { Shield, Globe, Headphones, Heart, Terminal, ExternalLink, Monitor } from 'lucide-react';
 
