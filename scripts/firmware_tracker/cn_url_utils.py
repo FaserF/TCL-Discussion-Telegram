@@ -33,7 +33,7 @@ def _format_size_str(raw_size: str | int | None) -> str:
         return "—"
     try:
         val = int(raw_size)
-    except TypeError, ValueError:
+    except (TypeError, ValueError):
         return str(raw_size)
     if val <= 0:
         return "—"
