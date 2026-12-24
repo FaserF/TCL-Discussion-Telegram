@@ -31,7 +31,7 @@ const TelegramWidget = ({ post, width = '100%', discussion = false, dark = false
     return (
         <div
             ref={containerRef}
-            className="telegram-widget-container flex justify-center bg-black/5 dark:bg-white/5 rounded-2xl overflow-hidden min-h-[200px]"
+            className="telegram-widget-container flex justify-center bg-surface-2/70 border border-border rounded-2xl overflow-hidden min-h-[200px]"
         >
             {/* Widget will be injected here */}
         </div>

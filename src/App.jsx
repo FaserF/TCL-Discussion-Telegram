@@ -9,9 +9,12 @@ import Contribute from './pages/Contribute';
 import './index.css';
 
 const THEME_STORAGE_KEY = 'faserf-theme';
+const OLED_STORAGE_KEY = 'faserf-oled';
 
 const getInitialTheme = () => {
   const stored = localStorage.getItem(THEME_STORAGE_KEY) || localStorage.getItem('theme');
+  const oledStored = localStorage.getItem(OLED_STORAGE_KEY) === 'true';
+  if (stored === 'oled' || (stored === 'dark' && oledStored)) return 'oled';
   if (stored === 'light' || stored === 'dark' || stored === 'auto') {
     return stored;
   }
@@ -19,7 +22,7 @@ const getInitialTheme = () => {
 };
 
 const resolveDark = (mode) => {
-  if (mode === 'dark') return true;
+  if (mode === 'dark' || mode === 'oled') return true;
   if (mode === 'light') return false;
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? true;
 };
@@ -30,8 +33,19 @@ const App = () => {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute('data-faserf-theme', theme);
+    const isOled = theme === 'oled';
+    root.setAttribute('data-faserf-theme', isOled ? 'dark' : theme);
     root.setAttribute('data-faserf-eco', 'app');
+
+    if (isOled) {
+      root.setAttribute('data-faserf-oled', 'true');
+      localStorage.setItem(OLED_STORAGE_KEY, 'true');
+      localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+    } else {
+      root.removeAttribute('data-faserf-oled');
+      localStorage.setItem(OLED_STORAGE_KEY, 'false');
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
 
     const applyResolved = () => {
       const dark = resolveDark(theme);
@@ -40,7 +54,6 @@ const App = () => {
     };
 
     applyResolved();
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
 
     if (theme === 'auto' && window.matchMedia) {
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -50,22 +63,29 @@ const App = () => {
     return undefined;
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (resolveDark(prev) ? 'light' : 'dark'));
+  const cycleTheme = () => {
+    setTheme((prev) => {
+      if (prev === 'light') return 'dark';
+      if (prev === 'dark') return 'oled';
+      if (prev === 'oled') return 'light';
+      return resolveDark(prev) ? 'light' : 'dark';
+    });
   };
 
   const resolvedTheme = isDark ? 'dark' : 'light';
 
   return (
     <Router>
-      <div className="bg-[var(--faserf-bg)] text-[var(--faserf-text)] min-h-dvh transition-colors duration-300">
-        <Navbar theme={resolvedTheme} toggleTheme={toggleTheme} />
-        <Routes>
-          <Route path="/" element={<Home theme={resolvedTheme} />} />
-          <Route path="/guides" element={<FlashingGuide />} />
-          <Route path="/faq" element={<FAQ theme={resolvedTheme} />} />
-          <Route path="/contribute" element={<Contribute />} />
-        </Routes>
+      <div className="bg-bg text-text min-h-dvh overflow-x-clip transition-colors duration-300">
+        <Navbar theme={theme} resolvedTheme={resolvedTheme} cycleTheme={cycleTheme} />
+        <main>
+          <Routes>
+            <Route path="/" element={<Home theme={resolvedTheme} />} />
+            <Route path="/guides" element={<FlashingGuide />} />
+            <Route path="/faq" element={<FAQ theme={resolvedTheme} />} />
+            <Route path="/contribute" element={<Contribute />} />
+          </Routes>
+        </main>
         <Footer />
       </div>
     </Router>

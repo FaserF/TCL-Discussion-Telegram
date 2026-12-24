@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: ['class', '[data-faserf-theme="dark"]'],
+  darkMode: ['class', '[data-faserf-theme="dark"]', '[data-faserf-theme="oled"]'],
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -33,8 +33,8 @@ export default {
         tcl: {
           dark: 'var(--faserf-bg)',
           card: 'var(--faserf-surface)',
-          red: '#e00109',
-          accent: '#ff4d4d',
+          red: 'var(--faserf-accent)',
+          accent: 'var(--tcl-accent)',
         },
       },
       fontFamily: {

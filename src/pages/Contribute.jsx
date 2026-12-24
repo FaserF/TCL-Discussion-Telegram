@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Terminal, GitPullRequest, Eye, Zap, MessageSquare, ArrowRight, Heart, Code, Layers } from 'lucide-react';
+import { Terminal, GitPullRequest, Zap, ArrowRight, Heart, Code, Layers } from 'lucide-react';
+import { fmtNumber } from '@faserf/ui-core';
 
-const Github = ({ size = 20, className = "" }) => (
+const Github = ({ size = 20, className = '' }) => (
     <svg
         xmlns="http://www.w3.org/2000/svg"
         width={size}
@@ -23,74 +24,77 @@ const Github = ({ size = 20, className = "" }) => (
 const Contribute = () => {
     const steps = [
         {
-            icon: <Terminal className="text-tcl-red" size={24} />,
-            title: "Clone the Repository",
+            icon: <Terminal className="text-accent-text" size={24} />,
+            title: 'Clone the Repository',
             desc: "Use Git to download the code to your local machine. If you don't have Git, download the ZIP from GitHub.",
-            code: "git clone https://github.com/FaserF/TCL-Discussion-Telegram"
+            code: 'git clone https://github.com/FaserF/TCL-Discussion-Telegram',
         },
         {
-            icon: <Zap className="text-tcl-red" size={24} />,
-            title: "Run the Dev Script",
+            icon: <Zap className="text-accent-text" size={24} />,
+            title: 'Run the Dev Script',
             desc: "We made it simple. Just right-click 'dev.ps1' and 'Run with PowerShell'. It installs everything and opens the site.",
-            code: "./dev.ps1"
+            code: './dev.ps1',
         },
         {
-            icon: <Code className="text-tcl-red" size={24} />,
-            title: "Make Your Changes",
+            icon: <Code className="text-accent-text" size={24} />,
+            title: 'Make Your Changes',
             desc: "Open the project in VS Code. All documentation is in 'src/pages'. Edit the text and see live updates in your browser.",
         },
         {
-            icon: <GitPullRequest className="text-tcl-red" size={24} />,
-            title: "Submit a PR",
-            desc: "Push your changes to your fork and create a Pull Request. Our automated checks will verify everything is perfect.",
-        }
+            icon: <GitPullRequest className="text-accent-text" size={24} />,
+            title: 'Submit a PR',
+            desc: 'Push your changes to your fork and create a Pull Request. Our automated checks will verify everything is perfect.',
+        },
     ];
 
     return (
         <div className="relative min-h-screen">
-            <div className="bg-mesh opacity-30" />
+            <div className="bg-mesh opacity-40" />
 
-            <div className="pt-32 pb-20 relative z-10 max-w-5xl mx-auto px-4">
+            <div className="pt-28 sm:pt-36 pb-20 relative z-10 max-w-5xl mx-auto px-4">
                 <header className="text-center mb-20">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-tcl-red/10 border border-tcl-red/20 text-tcl-red text-[10px] font-black uppercase tracking-[0.2em] mb-6"
+                        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-soft border border-tcl-red/25 text-accent-text text-[10px] font-black uppercase tracking-[0.2em] mb-6"
                     >
                         <Heart className="w-3 h-3 fill-tcl-red" />
                         Join the Mission
                     </motion.div>
-                    <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight">
+                    <h1 className="text-4xl sm:text-5xl md:text-7xl font-black mb-6 tracking-tight text-text">
                         How to <span className="text-gradient">Contribute</span>
                     </h1>
-                    <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-base sm:text-xl text-text-muted max-w-2xl mx-auto leading-relaxed">
                         You don't need to be a software engineer to help. Whether it's fixing a typo,
                         adding a new chipset, or updating an FAQ, every contribution matters.
                     </p>
                 </header>
 
-                <div className="grid grid-cols-1 gap-8 mb-32">
+                <div className="grid grid-cols-1 gap-6 sm:gap-8 mb-24 sm:mb-32">
                     {steps.map((step, i) => (
                         <motion.div
-                            key={i}
+                            key={step.title}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.1 }}
-                            className="glass p-10 rounded-[2.5rem] border-white/5 flex flex-col md:flex-row gap-8 items-start hover:border-tcl-red/20 transition-all group"
+                            className="glass p-6 sm:p-10 rounded-[2.5rem] border-border flex flex-col md:flex-row gap-6 sm:gap-8 items-start hover:border-tcl-red/30 transition-all group"
                         >
-                            <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-tcl-red/10 transition-all">
+                            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-surface-2 flex items-center justify-center shrink-0 group-hover:bg-accent-soft transition-all">
                                 {step.icon}
                             </div>
-                            <div className="flex-1">
-                                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-3">
-                                    <span className="text-tcl-red opacity-20 text-4xl font-black">0{i + 1}</span> {step.title}
+                            <div className="flex-1 min-w-0 w-full">
+                                <h3 className="text-xl sm:text-2xl font-bold text-text mb-3 flex items-center gap-3">
+                                    <span className="text-accent-text opacity-35 text-3xl sm:text-4xl font-black tabular-nums">
+                                        {fmtNumber(i + 1, { minimumIntegerDigits: 2 })}
+                                    </span>
+                                    <span>{step.title}</span>
                                 </h3>
-                                <p className="text-gray-400 leading-relaxed mb-6">{step.desc}</p>
+                                <p className="text-text-muted leading-relaxed mb-4 sm:mb-6">{step.desc}</p>
                                 {step.code && (
-                                    <div className="bg-black/5 dark:bg-black/60 rounded-xl p-4 border border-black/5 dark:border-white/5 font-mono text-sm text-tcl-red flex justify-between items-center">
-                                        <code>{step.code}</code>
-                                        <Layers size={14} className="opacity-40" />
+                                    <div className="bg-surface-2 rounded-xl p-4 border border-border font-mono text-xs sm:text-sm text-accent-text flex justify-between items-center gap-3 overflow-x-auto">
+                                        <code className="break-all sm:break-normal">{step.code}</code>
+                                        <Layers size={14} className="opacity-50 shrink-0" />
                                     </div>
                                 )}
                             </div>
@@ -99,36 +103,36 @@ const Contribute = () => {
                 </div>
 
                 {/* Advanced Info */}
-                <section className="mb-32 grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="glass p-10 rounded-[2.5rem] border-white/5">
-                        <div className="flex items-center gap-3 text-tcl-red font-black text-xs uppercase tracking-widest mb-6">
+                <section className="mb-24 sm:mb-32 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="glass p-8 sm:p-10 rounded-[2.5rem] border-border">
+                        <div className="flex items-center gap-3 text-accent-text font-black text-xs uppercase tracking-widest mb-6">
                             <Github size={16} /> Repository Structure
                         </div>
                         <ul className="space-y-4 text-sm font-medium">
-                            <li className="flex items-center gap-3 text-gray-300">
-                                <span className="w-1.5 h-1.5 rounded-full bg-tcl-red" />
-                                src/pages/FAQ.jsx — All troubleshooting content
+                            <li className="flex items-center gap-3 text-text-muted">
+                                <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-tcl-red" />
+                                <span><code className="font-mono text-text">src/pages/FAQ.jsx</code> — All troubleshooting content</span>
                             </li>
-                            <li className="flex items-center gap-3 text-gray-300">
-                                <span className="w-1.5 h-1.5 rounded-full bg-tcl-red" />
-                                src/pages/FlashingGuide.jsx — Chipset technical info
+                            <li className="flex items-center gap-3 text-text-muted">
+                                <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-tcl-red" />
+                                <span><code className="font-mono text-text">src/pages/FlashingGuide.jsx</code> — Chipset technical info</span>
                             </li>
-                            <li className="flex items-center gap-3 text-gray-300">
-                                <span className="w-1.5 h-1.5 rounded-full bg-tcl-red" />
-                                src/data/searchData.js — Global search index
+                            <li className="flex items-center gap-3 text-text-muted">
+                                <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-tcl-red" />
+                                <span><code className="font-mono text-text">src/data/searchData.js</code> — Global search index</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div className="glass p-10 rounded-[2.5rem] border-white/5">
-                        <div className="flex items-center gap-3 text-purple-400 font-black text-xs uppercase tracking-widest mb-6">
+                    <div className="glass p-8 sm:p-10 rounded-[2.5rem] border-border">
+                        <div className="flex items-center gap-3 text-info font-black text-xs uppercase tracking-widest mb-6">
                             <Zap size={16} /> Code Standards
                         </div>
-                        <p className="text-sm text-gray-400 leading-relaxed mb-6">
-                            We use Tailwind CSS for styling and Framer Motion for animations.
-                            If you add a new chipset, please also update the search index in <code>searchData.js</code>.
+                        <p className="text-sm text-text-muted leading-relaxed mb-6">
+                            We use Tailwind CSS v4 with <code className="font-mono text-text">@faserf/tokens</code> v10 and Motion for animations.
+                            If you add a new chipset, please also update the search index in <code className="font-mono text-text">searchData.js</code>.
                         </p>
-                        <div className="p-4 rounded-xl bg-purple-500/5 border border-purple-500/10 text-xs text-purple-300 italic text-center">
+                        <div className="p-4 rounded-xl bg-info-soft border border-info/25 text-xs text-info italic text-center">
                             "Perfect is the enemy of good. Just submit your edit and we'll polish it together!"
                         </div>
                     </div>
@@ -138,7 +142,8 @@ const Contribute = () => {
                     <a
                         href="https://github.com/FaserF/TCL-Discussion-Telegram"
                         target="_blank"
-                        className="px-10 py-5 rounded-2xl bg-gray-900 dark:bg-white text-white dark:text-black font-black text-lg hover:scale-105 transition-all shadow-xl flex items-center justify-center gap-2 mx-auto inline-flex"
+                        rel="noopener noreferrer"
+                        className="px-8 sm:px-10 py-4 sm:py-5 rounded-2xl bg-text text-bg font-black text-base sm:text-lg hover:scale-105 transition-all shadow-xl inline-flex items-center justify-center gap-2"
                     >
                         <Github /> Open GitHub Repository <ArrowRight />
                     </a>

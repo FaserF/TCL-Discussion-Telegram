@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Search as SearchIcon, X, ArrowRight, CornerDownLeft, Command, FileText, Cpu, AlertTriangle, MessageCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { AsyncView } from '@faserf/addon-ui';
 import { searchData } from '../data/searchData';
 
 const Search = ({ isOpen, onClose }) => {
@@ -15,25 +16,30 @@ const Search = ({ isOpen, onClose }) => {
             inputRef.current?.focus();
             document.body.style.overflow = 'hidden';
         } else {
-            document.body.style.overflow = 'unset';
+            document.body.style.overflow = '';
         }
+        return () => {
+            document.body.style.overflow = '';
+        };
     }, [isOpen]);
 
     const results = useMemo(() => {
         if (!query.trim()) return [];
-        return searchData.filter(item =>
-            item.title.toLowerCase().includes(query.toLowerCase()) ||
-            item.content.toLowerCase().includes(query.toLowerCase()) ||
-            item.category.toLowerCase().includes(query.toLowerCase())
+        const q = query.toLowerCase();
+        return searchData.filter((item) =>
+            item.title.toLowerCase().includes(q) ||
+            item.content.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q)
         ).slice(0, 6);
     }, [query]);
 
-
     const handleKeyDown = (e) => {
-        if (e.key === 'ArrowDown') {
-            setSelectedIndex(prev => (prev + 1) % results.length);
-        } else if (e.key === 'ArrowUp') {
-            setSelectedIndex(prev => (prev - 1 + results.length) % results.length);
+        if (e.key === 'ArrowDown' && results.length > 0) {
+            e.preventDefault();
+            setSelectedIndex((prev) => (prev + 1) % results.length);
+        } else if (e.key === 'ArrowUp' && results.length > 0) {
+            e.preventDefault();
+            setSelectedIndex((prev) => (prev - 1 + results.length) % results.length);
         } else if (e.key === 'Enter' && results.length > 0) {
             handleSelect(results[selectedIndex]);
         } else if (e.key === 'Escape') {
@@ -66,22 +72,25 @@ const Search = ({ isOpen, onClose }) => {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={onClose}
-                        className="fixed inset-0 bg-white/40 dark:bg-black/60 backdrop-blur-sm z-[100]"
+                        className="fixed inset-0 bg-overlay backdrop-blur-sm z-[100]"
                     />
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95, y: -20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: -20 }}
                         className="fixed top-[15%] left-1/2 -translate-x-1/2 w-full max-w-2xl z-[101] px-4"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Quick Search"
                     >
-                        <div className="glass rounded-[2rem] border-black/5 dark:border-white/10 shadow-2xl overflow-hidden">
-                            <div className="p-6 border-b border-black/5 dark:border-white/5 flex items-center gap-4 bg-white dark:bg-transparent">
-                                <SearchIcon className="text-tcl-red w-6 h-6" />
+                        <div className="glass rounded-[2rem] border-border-strong shadow-2xl overflow-hidden bg-surface">
+                            <div className="p-5 sm:p-6 border-b border-border flex items-center gap-4 bg-surface">
+                                <SearchIcon className="text-accent-text w-6 h-6 shrink-0" />
                                 <input
                                     ref={inputRef}
                                     type="text"
                                     placeholder="Search chipsets, guides, errors..."
-                                    className="bg-transparent border-none outline-none text-gray-900 dark:text-white text-xl w-full placeholder:text-gray-500 font-medium"
+                                    className="bg-transparent border-none text-text text-lg sm:text-xl w-full placeholder:text-text-subtle font-medium rounded-lg px-1 focus-visible:outline-2 focus-visible:outline-[var(--faserf-focus-ring)]"
                                     value={query}
                                     onChange={(e) => {
                                         setQuery(e.target.value);
@@ -89,62 +98,67 @@ const Search = ({ isOpen, onClose }) => {
                                     }}
                                     onKeyDown={handleKeyDown}
                                 />
-                                <div className="flex items-center gap-2">
-                                    <div className="hidden sm:flex items-center gap-1 px-2 py-1 rounded bg-white/5 border border-white/10 text-[10px] text-gray-400 font-bold">
+                                <div className="flex items-center gap-2 shrink-0">
+                                    <div className="hidden sm:flex items-center gap-1 px-2 py-1 rounded bg-surface-2 border border-border text-[10px] text-text-muted font-bold">
                                         <Command size={10} /> K
                                     </div>
-                                    <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-xl transition-colors">
-                                        <X className="text-gray-500 w-5 h-5" />
+                                    <button type="button" onClick={onClose} aria-label="Close Search" className="p-2 hover:bg-surface-2 rounded-xl transition-colors text-text-muted hover:text-text">
+                                        <X className="w-5 h-5" />
                                     </button>
                                 </div>
                             </div>
 
-                            <div className="max-h-[400px] overflow-y-auto p-4 custom-scrollbar">
-                                {results.length > 0 ? (
-                                    <div className="space-y-2">
-                                        {results.map((item, index) => (
-                                            <div
-                                                key={item.id}
-                                                onMouseEnter={() => setSelectedIndex(index)}
-                                                onClick={() => handleSelect(item)}
-                                                className={`p-4 rounded-2xl flex items-center justify-between cursor-pointer transition-all ${selectedIndex === index ? 'bg-tcl-red/10 border-tcl-red/20 ring-1 ring-tcl-red/30' : 'border-transparent'
-                                                    } border`}
-                                            >
-                                                <div className="flex items-center gap-4">
-                                                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${selectedIndex === index ? 'bg-tcl-red text-white' : 'bg-black/5 dark:bg-white/5 text-gray-500 dark:text-gray-400'
-                                                        }`}>
-                                                        {getCategoryIcon(item.category)}
-                                                    </div>
-                                                    <div>
-                                                        <div className="flex items-center gap-2 mb-1">
-                                                            <span className="text-gray-900 dark:text-white font-bold">{item.title}</span>
-                                                            <span className="text-[10px] uppercase font-black tracking-widest text-tcl-red/60">{item.category}</span>
+                            <div className="max-h-[400px] overflow-y-auto p-4">
+                                {query.trim() ? (
+                                    <AsyncView
+                                        state={{ loading: false, error: null, data: results }}
+                                        emptyHeading={`No results for "${query}"`}
+                                        emptyDescription="Try searching for MT9615, RT51, OTA, or USB Prep."
+                                        emptyActionLabel="Clear Search"
+                                        onEmptyAction={() => setQuery('')}
+                                    >
+                                        {(items) => (
+                                            <div className="space-y-2">
+                                                {items.map((item, index) => (
+                                                    <button
+                                                        type="button"
+                                                        key={item.id}
+                                                        onMouseEnter={() => setSelectedIndex(index)}
+                                                        onClick={() => handleSelect(item)}
+                                                        className={`w-full text-left p-4 rounded-2xl flex items-center justify-between cursor-pointer transition-all border ${selectedIndex === index ? 'bg-accent-soft border-tcl-red/30 ring-1 ring-tcl-red/30' : 'border-transparent hover:bg-surface-2'}`}
+                                                    >
+                                                        <div className="flex items-center gap-4 min-w-0">
+                                                            <div className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${selectedIndex === index ? 'bg-tcl-red text-white' : 'bg-surface-2 text-text-muted'}`}>
+                                                                {getCategoryIcon(item.category)}
+                                                            </div>
+                                                            <div className="min-w-0">
+                                                                <div className="flex items-center gap-2 mb-1">
+                                                                    <span className="text-text font-bold truncate">{item.title}</span>
+                                                                    <span className="text-[10px] uppercase font-black tracking-widest text-accent-text shrink-0">{item.category}</span>
+                                                                </div>
+                                                                <p className="text-sm text-text-muted line-clamp-1">{item.content}</p>
+                                                            </div>
                                                         </div>
-                                                        <p className="text-sm text-gray-400 line-clamp-1">{item.content}</p>
-                                                    </div>
-                                                </div>
-                                                {selectedIndex === index && (
-                                                    <div className="flex items-center gap-2 text-tcl-red font-bold text-xs uppercase tracking-widest animate-in fade-in slide-in-from-right-2">
-                                                        Go <CornerDownLeft size={14} />
-                                                    </div>
-                                                )}
+                                                        {selectedIndex === index && (
+                                                            <div className="flex items-center gap-2 text-accent-text font-bold text-xs uppercase tracking-widest shrink-0 ml-2">
+                                                                Go <CornerDownLeft size={14} />
+                                                            </div>
+                                                        )}
+                                                    </button>
+                                                ))}
                                             </div>
-                                        ))}
-                                    </div>
-                                ) : query.trim() ? (
-                                    <div className="py-12 text-center">
-                                        <div className="text-gray-500 font-medium mb-2">No results found for "{query}"</div>
-                                        <div className="text-xs text-gray-600 uppercase font-black tracking-widest">Try searching for MT9615, OTA, or Wipes</div>
-                                    </div>
+                                        )}
+                                    </AsyncView>
                                 ) : (
-                                    <div className="py-8 px-4">
-                                        <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-6">Popular Searches</div>
+                                    <div className="py-6 px-2">
+                                        <div className="text-[10px] font-black text-text-muted uppercase tracking-widest mb-4">Popular Searches</div>
                                         <div className="grid grid-cols-2 gap-3 text-sm">
-                                            {['MT9615', 'RT51', 'USB Prep', 'Verification Failed'].map(pop => (
+                                            {['MT9615', 'RT51', 'USB Prep', 'Verification Failed'].map((pop) => (
                                                 <button
+                                                    type="button"
                                                     key={pop}
                                                     onClick={() => setQuery(pop)}
-                                                    className="p-3 rounded-xl border border-black/5 dark:border-white/5 hover:border-tcl-red/20 hover:bg-black/5 dark:hover:bg-white/5 text-left text-gray-500 dark:text-gray-400 transition-all font-medium"
+                                                    className="p-3 rounded-xl border border-border hover:border-tcl-red/40 hover:bg-surface-2 text-left text-text-muted hover:text-text transition-all font-medium"
                                                 >
                                                     {pop}
                                                 </button>
@@ -154,22 +168,22 @@ const Search = ({ isOpen, onClose }) => {
                                 )}
                             </div>
 
-                            <div className="p-4 border-t border-black/5 dark:border-white/5 bg-gray-50 dark:bg-black/40 flex items-center justify-between">
+                            <div className="p-4 border-t border-border bg-surface-2/70 flex items-center justify-between">
                                 <div className="flex gap-6">
                                     <div className="flex items-center gap-2">
-                                        <div className="p-1 rounded bg-white/5 border border-white/10 text-[10px] text-gray-400">
+                                        <div className="p-1 rounded bg-surface border border-border text-[10px] text-text-muted">
                                             <ArrowRight className="w-2.5 h-2.5 rotate-90" />
                                         </div>
-                                        <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Navigate</span>
+                                        <span className="text-[10px] text-text-muted font-bold uppercase tracking-widest">Navigate</span>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <div className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-gray-400">
+                                        <div className="px-1.5 py-0.5 rounded bg-surface border border-border text-[10px] text-text-muted">
                                             Enter
                                         </div>
-                                        <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Select</span>
+                                        <span className="text-[10px] text-text-muted font-bold uppercase tracking-widest">Select</span>
                                     </div>
                                 </div>
-                                <div className="text-[10px] text-tcl-red/40 font-black uppercase tracking-widest">TCL Hub Search</div>
+                                <div className="text-[10px] text-accent-text font-black uppercase tracking-widest">TCL Hub Search</div>
                             </div>
                         </div>
                     </motion.div>

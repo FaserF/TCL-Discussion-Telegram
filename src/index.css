@@ -1,4 +1,4 @@
-/* FaserF Design System v8 (@faserf/tokens + @faserf/ui-core) */
+/* FaserF Design System v10 (@faserf/tokens + @faserf/ui-core) */
 @import "@faserf/tokens/tokens.css";
 @import "@faserf/tokens/themes.css";
 @import "@faserf/tokens/base.css";
@@ -6,7 +6,7 @@
 
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *, [data-faserf-theme="dark"], [data-faserf-theme="dark"] *));
+@custom-variant dark (&:where(.dark, .dark *, [data-faserf-theme="dark"], [data-faserf-theme="dark"] *, [data-faserf-theme="oled"], [data-faserf-theme="oled"] *));
 
 /* @faserf/addon-ui Tailwind v4 @theme inline mapping + TCL brand tokens */
 @theme inline {
@@ -27,13 +27,17 @@
   --color-on-accent: var(--faserf-on-accent);
   --color-accent-text: var(--faserf-accent-text);
   --color-ok: var(--faserf-ok);
+  --color-ok-soft: var(--faserf-ok-soft);
   --color-warn: var(--faserf-warn);
+  --color-warn-soft: var(--faserf-warn-soft);
   --color-err: var(--faserf-err);
+  --color-err-soft: var(--faserf-err-soft);
   --color-info: var(--faserf-info);
+  --color-info-soft: var(--faserf-info-soft);
   --color-tcl-dark: var(--faserf-bg);
   --color-tcl-card: var(--faserf-surface);
-  --color-tcl-red: #e00109;
-  --color-tcl-accent: #ff4d4d;
+  --color-tcl-red: var(--faserf-accent);
+  --color-tcl-accent: var(--tcl-accent);
   --font-sans: var(--faserf-font-sans);
   --font-mono: var(--faserf-font-mono);
   --radius-xs: var(--faserf-radius-xs);
@@ -49,17 +53,38 @@
 }
 
 :root {
-  --tcl-red: #e00109;
-  --tcl-accent: #ff4d4d;
+  /* TCL brand accent in OKLCH layered onto FaserF v10 accent engine */
+  --faserf-accent-l: 0.50;
+  --faserf-accent-c: 0.21;
+  --faserf-accent-h: 27;
+  --faserf-accent: oklch(var(--faserf-accent-l) var(--faserf-accent-c) var(--faserf-accent-h));
+  --faserf-on-accent: oklch(0.99 0 0);
+  --faserf-accent-text: oklch(0.45 0.20 27);
+  --tcl-red: var(--faserf-accent);
+  --tcl-accent: oklch(0.60 0.20 24);
 
-  /* App aliases backed by FaserF v5 semantic tokens */
+  /* App aliases backed by FaserF v10 semantic tokens */
   --bg-primary: var(--faserf-bg);
   --bg-secondary: var(--faserf-surface);
   --text-primary: var(--faserf-text);
   --text-secondary: var(--faserf-text-muted);
   --glass-bg: var(--faserf-glass-bg);
   --glass-border: var(--faserf-glass-border);
-  --mesh-opacity: light-dark(0.05, 0.08);
+  --mesh-opacity: light-dark(0.06, 0.10);
+}
+
+html[data-faserf-theme="dark"],
+[data-faserf-theme="dark"],
+html[data-faserf-theme="oled"],
+[data-faserf-theme="oled"],
+html[data-faserf-oled="true"] {
+  --faserf-accent-text: oklch(0.76 0.16 24);
+  --tcl-accent: oklch(0.72 0.18 24);
+}
+
+html[data-faserf-theme="oled"],
+html[data-faserf-oled="true"] {
+  --mesh-opacity: 0.04;
 }
 
 @layer base {
@@ -84,10 +109,10 @@
   z-index: -1;
   background-color: var(--faserf-bg);
   background-image:
-    radial-gradient(at 0% 0%, rgba(224, 1, 9, var(--mesh-opacity)) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(255, 77, 77, calc(var(--mesh-opacity) * 0.7)) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(224, 1, 9, calc(var(--mesh-opacity) * 0.7)) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(255, 77, 77, calc(var(--mesh-opacity) * 0.7)) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, oklch(from var(--faserf-accent) l c h / var(--mesh-opacity)) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, oklch(from var(--tcl-accent) l c h / calc(var(--mesh-opacity) * 0.7)) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, oklch(from var(--faserf-accent) l c h / calc(var(--mesh-opacity) * 0.7)) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, oklch(from var(--tcl-accent) l c h / calc(var(--mesh-opacity) * 0.7)) 0px, transparent 50%);
   animation: mesh-float 20s ease-in-out infinite alternate;
 }
 
@@ -109,6 +134,27 @@
   box-shadow: var(--faserf-shadow-2);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .bg-mesh {
+    animation: none;
+  }
+
+  .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.faserf-low-perf .glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--faserf-focus-ring);
+  outline-offset: 2px;
+}
+
 .text-gradient {
   background: linear-gradient(135deg, var(--tcl-accent) 0%, var(--tcl-red) 100%);
   -webkit-background-clip: text;
@@ -117,7 +163,7 @@
 }
 
 .glow {
-  box-shadow: 0 0 30px rgba(224, 1, 9, 0.3);
+  box-shadow: 0 0 30px oklch(from var(--faserf-accent) l c h / 0.28);
 }
 
 .btn-premium {
@@ -133,7 +179,7 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, oklch(1 0 0 / 0.1) 0%, transparent 70%);
   transform: scale(0);
   transition: transform 0.5s var(--faserf-ease-emphasized);
 }
