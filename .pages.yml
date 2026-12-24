@@ -1,4 +1,6 @@
 eco: app
 branch: main
+site:
+  title: TCL TV Hub
 features:
   mermaid: true
