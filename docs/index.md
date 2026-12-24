@@ -1,106 +1,57 @@
 ---
-hide:
-  - navigation
-  - toc
----
-# TCL Discussion Telegram Documentation { .hero-title }
-
-## Group Documentation { .hero-subtitle }
-
-The community-driven technical hub for the **TCL Discussion** Telegram group. Find verified download links, installation guides, and support from experienced users.
-
-<div class="hero-action-group" markdown="1">
-
-[⚡ Firmware Status & Tracker](firmwares.md){ .md-button .md-button--primary }
-[View Firmware Update Channel](https://t.me/tclupdates){ .md-button .md-button--secondary }
-[Go to Discussion Group](https://t.me/tclupdates_discussion){ .md-button .md-button--secondary }
-
-</div>
-
+title: TCL Discussion Telegram Documentation
+description: Community-driven firmware tracker, flashing guides, and technical hub for TCL Android TV & Google TV owners.
 ---
 
-<div class="feature-grid" markdown="1">
+# TCL Discussion Telegram Documentation
 
-<div class="feature-card" markdown="1">
-### :material-update: Firmware Tracker
-Live OTA firmware versions, direct CDN download links, package sizes, and Android build properties across 42+ TCL platforms.
+The community-driven technical hub for the **TCL Discussion** Telegram group. Find verified download links, installation guides, and peer support from experienced users.
 
-[Firmware Status & Tracker](firmwares.md){ .md-button .md-button--primary style="width:100%" }
-</div>
+- **[Firmware Status & Tracker](firmwares.md)** — Live OTA firmware versions, direct CDN download links, package sizes, and build properties across 42+ TCL platforms.
+- **[Firmware Update Channel (`t.me/tclupdates`)](https://t.me/tclupdates)** — Fast notifications for new firmware releases.
+- **[Discussion Group (`t.me/tclupdates_discussion`)](https://t.me/tclupdates_discussion)** — Real-time support and community talk.
 
-<div class="feature-card" markdown="1">
-### :material-flash: Quick Start
-New to TCL flashing? Start with our guides to understand the difference between **Local Update (OTA)** and **IMG Flash**.
+## Quick Start
 
-[Installation Guides](guides.md){ .md-button .md-button--secondary style="width:100%" }
-</div>
+- **Installation Guides:** Understand the difference between **Local Update (OTA)** and **IMG Flash** in the [Installation Guides](guides.md).
+- **Chipset Reference:** Identify your platform (SoC) and regional equivalents in the [Chipset Reference](chipsets.md).
+- **External Links & Tools:** Browse official TCL support portals and community projects on the [External Links](links.md) page.
 
-<div class="feature-card" markdown="1">
-### :material-earth: Global Reference
-Identify your platform (SoC) and find its North American or European equivalent using our reference tables.
-
-[Chipset Reference](chipsets.md){ .md-button .md-button--secondary style="width:100%" }
-</div>
-
-</div>
-
-## :material-information-outline: Essential Installation Prep
+## Essential Installation Prep
 
 Flashing a TV is a low-level operation. Precision is required to avoid bricking your hardware.
 
-### Preparation Checklist
+- **USB Drive:** Formatted to **FAT32** (MBR partition table).
+- **Port Selection:** For best stability, use the **USB 2.0** slot (usually white/black). **Note:** T653 firmware may require a **USB 3.0** port.
+- **Source:** Only use files from verified community links or official TCL support.
+- **Environment:** Windows, Linux, or Android can be used to extract or copy files. **Warning for macOS users:** Safari often unzips downloads by default; ensure this is disabled as OTA files must remain zipped.
 
-*   **USB Drive:** Formatted to **FAT32** (MBR partition table).
-*   **Port Selection:** For best stability, use the **USB 2.0** slot (usually white/black). **Note:** T653 firmware may require a **USB 3.0** port.
-*   **Source:** Only use files from verified community links or official TCL support.
-*   **Environment:** Windows, Linux, or Android can be used to extract or copy files. **Warning for macOS users:** Safari often unzips downloads by default; ensure this is disabled as OTA files must remain zipped.
+## Community Channels & Rules
 
----
+**Group Rules (`t.me/tclupdates_discussion`):**
 
-### Credits
+1. English language **ONLY**.
+2. **Search** for download links using the search bar before asking.
+3. Provide your **Chipset + Version** (or full firmware string) when asking for help.
+4. Check the search history before posting duplicate questions.
+5. No spam, swearing, insults, or advertising.
+
+## Credits
 
 This project is maintained by volunteers from the TCL Telegram community. Learn more about our [Volunteer Status & Lack of Affiliation](community.md). A huge thank you to the **Admins and Moderators** who dedicate their time to verifying firmware and helping users.
 
----
+## Community Open-Source Tip: Smart Home Launcher
+
+Looking for a clean alternative TV launcher? [**Smart Home Launcher**](https://faserf.github.io/smarthome-launcher/) ([GitHub · GPL-3.0](https://github.com/FaserF/smarthome-launcher)) is an open-source Google TV-style launcher for Android TV / TCL TVs with native media hubs and optional Home Assistant integration — built as a personal smart home project that anyone is free to use or fork.
+
+## Disclaimers
+
+> [!CAUTION]
+> **Anti-Scam Alert:** TCL Employees will **NEVER** contact you via PM. If someone asks for money or claims to be official support in a private chat, it is a **SCAM**. Read our [Safety & Anti-Scam Guide](safety.md).
+
+> [!WARNING]
+> **Non-Official Resource:** This is **NOT** an official TCL website. All administrators are volunteers. "TCL" is a registered trademark of **TCL Technology**. Read our full [Community Disclaimer](community.md).
 
 ---
 
-<div class="feature-grid" markdown="1">
-
-<div class="feature-card" markdown="1">
-### :material-message-text: Discussion Group
-Real-time support and technical discussions with volunteer enthusiasts.
-
-[Go to Group](https://t.me/tclupdates_discussion){ .md-button .md-button--secondary style="width:100%" }
-
----
-**Group Rules:**
-
-1. English language **ONLY**.
-2. **Search** for download links using the button in the top bar.
-3. Provide your **Chipset + Version** (or full firmware string) when asking for help.
-4. Always check the search history before posting new questions.
-5. No spam, swearing, insults, or advertising.
-
-</div>
-
-<div class="feature-card" markdown="1">
-### :material-bullhorn: Firmware Update Channel
-The channel for hardware-specific firmware releases.
-
-[View Channel](https://t.me/tclupdates){ .md-button .md-button--secondary style="width:100%" }
-
-<div class="telegram-widget" data-post="tclupdates/210"></div>
-</div>
-
-</div>
-
-## :material-shield-alert: Disclaimers
-
-!!! danger "Anti-Scam Alert"
-    **TCL Employees will NEVER contact you via PM.** If someone asks for money or claims to be official support in a private chat, it is a **SCAM**.
-    Read our [Safety & Anti-Scam Guide](safety.md) for more details.
-
-!!! warning "Non-Official Resource"
-    **This is NOT an official TCL website.** All administrators are volunteers. "TCL" is a registered trademark of **TCL Technology**.
-    Read our full [Community Disclaimer](community.md) for details on our volunteer status.
+**Legal & Privacy:** [Imprint (§ 5 DDG)](https://fabiseitz.de/impressum) · [Privacy Policy (DSGVO)](https://fabiseitz.de/datenschutzerklaerung) — No tracking cookies or external font/icon CDNs are used; only technically necessary local storage is kept for display preferences (§ 25 Abs. 2 Nr. 2 TDDDG).
