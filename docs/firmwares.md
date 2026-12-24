@@ -51,6 +51,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 ## 🛠️ Detailed Platform Specifications & Package Downloads
 
 <a id="platform-0003t05"></a>
+
 ### T221 / MT21 (Google TV) (0003T05) (`V8-0003T05-LF1V242`)
 
 - **Platform Identifier**: `0003T05` (Alternative ID: `T221T01`)
@@ -70,6 +71,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80003T05/V8-0003T05-LF1V242/FOTA-OTA/V8-0003T05-LF1V242.zip](http://as-update.cedock.com/apps/resource2/V80003T05/V8-0003T05-LF1V242/FOTA-OTA/V8-0003T05-LF1V242.zip)
 
 <a id="platform-0003t06"></a>
+
 ### T221 / MT21 (Android TV) (0003T06) (`V8-0003T06-LF1V085`)
 
 - **Platform Identifier**: `0003T06` (Alternative ID: `T221T02`)
@@ -89,6 +91,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80003T06/V8-0003T06-LF1V085/FOTA-OTA/V8-0003T06-LF1V085.zip](http://as-update.cedock.com/apps/resource2/V80003T06/V8-0003T06-LF1V085/FOTA-OTA/V8-0003T06-LF1V085.zip)
 
 <a id="platform-0008t01"></a>
+
 ### R75P / RT75 (Global/EU) (0008T01) (`V8-0008T01-LF1V636`)
 
 - **Platform Identifier**: `0008T01` (Alternative ID: `R75PT01`)
@@ -126,6 +129,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 </details>
 
 <a id="platform-0012t01"></a>
+
 ### Pentonic 700 (Global/EU) (0012T01) (`V8-0012T01-LF1V655`)
 
 - **Platform Identifier**: `0012T01` (Alternative ID: `T653T01`)
@@ -154,6 +158,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80012T01/V8-0012T01-LF1V655/FOTA-OTA/V8-0012T01-LF1V655.628400.zip](http://as-update.cedock.com/apps/resource2/V80012T01/V8-0012T01-LF1V655/FOTA-OTA/V8-0012T01-LF1V655.628400.zip)
 
 <a id="platform-0012t02"></a>
+
 ### Pentonic 700 (NA/LA) (0012T02) (`V8-0012T02-LF1V620`)
 
 - **Platform Identifier**: `0012T02` (Alternative ID: `T653T02`)
@@ -182,6 +187,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80012T02/V8-0012T02-LF1V620/FOTA-OTA/V8-0012T02-LF1V620.439617.zip](http://as-update.cedock.com/apps/resource2/V80012T02/V8-0012T02-LF1V620/FOTA-OTA/V8-0012T02-LF1V620.439617.zip)
 
 <a id="platform-0012t03"></a>
+
 ### Pentonic 700 (Flagship) (0012T03) (`V8-0012T03-LF1V110`)
 
 - **Platform Identifier**: `0012T03` (Alternative ID: `T653T03`)
@@ -210,6 +216,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80012T03/V8-0012T03-LF1V110/FOTA-OTA/V8-0012T03-LF1V110.877669.zip](http://as-update.cedock.com/apps/resource2/V80012T03/V8-0012T03-LF1V110/FOTA-OTA/V8-0012T03-LF1V110.877669.zip)
 
 <a id="platform-0013t02"></a>
+
 ### T800 (Amlogic G09) (0013T02) (`V8-0013T02-LF1V163`)
 
 - **Platform Identifier**: `0013T02` (Alternative ID: `T800T02`)
@@ -238,6 +245,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80013T02/V8-0013T02-LF1V163/FOTA-OTA/V8-0013T02-LF1V163.941121.zip](http://as-update.cedock.com/apps/resource2/V80013T02/V8-0013T02-LF1V163/FOTA-OTA/V8-0013T02-LF1V163.941121.zip)
 
 <a id="platform-0014t01"></a>
+
 ### Pentonic 600 (0014T01) (`V8-0014T01-LF1V001`)
 
 - **Platform Identifier**: `0014T01` (Alternative ID: `T658T01`)
@@ -266,6 +274,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80014T01/V8-0014T01-LF1V001/FOTA-OTA/V8-0014T01-LF1V001.341571.zip](http://as-update.cedock.com/apps/resource2/V80014T01/V8-0014T01-LF1V001/FOTA-OTA/V8-0014T01-LF1V001.341571.zip)
 
 <a id="platform-0015t01"></a>
+
 ### Pentonic 800 (0015T01) (`V8-0015T01-LF1V025`)
 
 - **Platform Identifier**: `0015T01` (Alternative ID: `T655T01`)
@@ -294,6 +303,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80015T01/V8-0015T01-LF1V025/FOTA-OTA/V8-0015T01-LF1V025.156484.zip](http://as-update.cedock.com/apps/resource2/V80015T01/V8-0015T01-LF1V025/FOTA-OTA/V8-0015T01-LF1V025.156484.zip)
 
 <a id="platform-0016t01"></a>
+
 ### G15 Platform (0016T01) (`V8-0016T01-LF1V042`)
 
 - **Platform Identifier**: `0016T01`
@@ -322,6 +332,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80016T01/V8-0016T01-LF1V042/FOTA-OTA/V8-0016T01-LF1V042.779776.zip](http://as-update.cedock.com/apps/resource2/V80016T01/V8-0016T01-LF1V042/FOTA-OTA/V8-0016T01-LF1V042.779776.zip)
 
 <a id="platform-0017t01"></a>
+
 ### Next-Gen G17 (0017T01) (`V8-0017T01-LF1V001`)
 
 - **Platform Identifier**: `0017T01`
@@ -350,6 +361,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80017T01/V8-0017T01-LF1V001/FOTA-OTA/V8-0017T01-LF1V001.397994.zip](http://as-update.cedock.com/apps/resource2/V80017T01/V8-0017T01-LF1V001/FOTA-OTA/V8-0017T01-LF1V001.397994.zip)
 
 <a id="platform-0018t01"></a>
+
 ### Next-Gen G18 (0018T01) (`V8-0018T01-LF1V001`)
 
 - **Platform Identifier**: `0018T01`
@@ -369,6 +381,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80018T01/V8-0018T01-LF1V001/FOTA-OTA/V8-0018T01-LF1V001.zip](http://as-update.cedock.com/apps/resource2/V80018T01/V8-0018T01-LF1V001/FOTA-OTA/V8-0018T01-LF1V001.zip)
 
 <a id="platform-ms48est01"></a>
+
 ### MS48ES (MS48) (MS48EST01) (`V8-MS48EST01-LF1V001`)
 
 - **Platform Identifier**: `MS48EST01` (Alternative ID: `MS48ES`)
@@ -397,6 +410,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8MS48EST01/V8-MS48EST01-LF1V001/FOTA-OTA/V8-MS48EST01-LF1V001.320761.zip](http://as-update.cedock.com/apps/resource2/V8MS48EST01/V8-MS48EST01-LF1V001/FOTA-OTA/V8-MS48EST01-LF1V001.320761.zip)
 
 <a id="platform-ms6488t01"></a>
+
 ### MS6488 (MS84) (MS6488T01) (`V8-MS6488T01-LF1V001`)
 
 - **Platform Identifier**: `MS6488T01` (Alternative ID: `MS6488`)
@@ -425,6 +439,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8MS6488T01/V8-MS6488T01-LF1V001/FOTA-OTA/V8-MS6488T01-LF1V001.609016.zip](http://as-update.cedock.com/apps/resource2/V8MS6488T01/V8-MS6488T01-LF1V001/FOTA-OTA/V8-MS6488T01-LF1V001.609016.zip)
 
 <a id="platform-ms6586t02"></a>
+
 ### MS6586 (MS86) (MS6586T02) (`V8-MS6586T02-LF1V001`)
 
 - **Platform Identifier**: `MS6586T02` (Alternative ID: `MS6586T01`)
@@ -453,6 +468,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8MS6586T02/V8-MS6586T02-LF1V001/FOTA-OTA/V8-MS6586T02-LF1V001.639602.zip](http://as-update.cedock.com/apps/resource2/V8MS6586T02/V8-MS6586T02-LF1V001/FOTA-OTA/V8-MS6586T02-LF1V001.639602.zip)
 
 <a id="platform-ms6886t02"></a>
+
 ### MS6886 (MS88) (MS6886T02) (`V8-MS6886T02-LF1V001`)
 
 - **Platform Identifier**: `MS6886T02` (Alternative ID: `MS6886T01`)
@@ -481,6 +497,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8MS6886T02/V8-MS6886T02-LF1V001/FOTA-OTA/V8-MS6886T02-LF1V001.496968.zip](http://as-update.cedock.com/apps/resource2/V8MS6886T02/V8-MS6886T02-LF1V001/FOTA-OTA/V8-MS6886T02-LF1V001.496968.zip)
 
 <a id="platform-nt67t01"></a>
+
 ### Novatek NT67 (NT67T01) (`V8-NT67T01-LF1V001`)
 
 - **Platform Identifier**: `NT67T01` (Alternative ID: `NT67`)
@@ -509,6 +526,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8NT67T01/V8-NT67T01-LF1V001/FOTA-OTA/V8-NT67T01-LF1V001.962089.zip](http://as-update.cedock.com/apps/resource2/V8NT67T01/V8-NT67T01-LF1V001/FOTA-OTA/V8-NT67T01-LF1V001.962089.zip)
 
 <a id="platform-r41kt01"></a>
+
 ### R41K (R41KT01) (`V8-R41KT01-LF1V343`)
 
 - **Platform Identifier**: `R41KT01`
@@ -537,6 +555,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8R41KT01/V8-R41KT01-LF1V343/FOTA-OTA/V8-R41KT01-LF1V343.945042.zip](http://as-update.cedock.com/apps/resource2/V8R41KT01/V8-R41KT01-LF1V343/FOTA-OTA/V8-R41KT01-LF1V343.945042.zip)
 
 <a id="platform-r51at01"></a>
+
 ### RT51 / AT51 (R51AT01) (`V8-R51AT01-LF1V315`)
 
 - **Platform Identifier**: `R51AT01`
@@ -565,6 +584,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8R51AT01/V8-R51AT01-LF1V315/FOTA-OTA/V8-R51AT01-LF1V315.185337.zip](http://as-update.cedock.com/apps/resource2/V8R51AT01/V8-R51AT01-LF1V315/FOTA-OTA/V8-R51AT01-LF1V315.185337.zip)
 
 <a id="platform-r51mt02"></a>
+
 ### R51M (Android TV) (R51MT02) (`V8-R51MT02-LF1V267`)
 
 - **Platform Identifier**: `R51MT02` (Alternative ID: `R51MT06`)
@@ -593,6 +613,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8R51MT02/V8-R51MT02-LF1V267/FOTA-OTA/V8-R51MT02-LF1V267.162390.zip](http://as-update.cedock.com/apps/resource2/V8R51MT02/V8-R51MT02-LF1V267/FOTA-OTA/V8-R51MT02-LF1V267.162390.zip)
 
 <a id="platform-r51mt05"></a>
+
 ### R51M (Google TV) (R51MT05) (`V8-R51MT05-LF1V652`)
 
 - **Platform Identifier**: `R51MT05`
@@ -621,6 +642,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8R51MT05/V8-R51MT05-LF1V652/FOTA-OTA/V8-R51MT05-LF1V652.102029.zip](http://as-update.cedock.com/apps/resource2/V8R51MT05/V8-R51MT05-LF1V652/FOTA-OTA/V8-R51MT05-LF1V652.102029.zip)
 
 <a id="platform-r851t02"></a>
+
 ### R851 (Google TV) (R851T02) (`V8-R851T02-LF1V653`)
 
 - **Platform Identifier**: `R851T02`
@@ -640,6 +662,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8R851T02/V8-R851T02-LF1V653/FOTA-OTA/V8-R851T02-LF1V653.zip](http://as-update.cedock.com/apps/resource2/V8R851T02/V8-R851T02-LF1V653/FOTA-OTA/V8-R851T02-LF1V653.zip)
 
 <a id="platform-r851t10"></a>
+
 ### R851 (Android TV) (R851T10) (`V8-R851T10-LF1V109`)
 
 - **Platform Identifier**: `R851T10`
@@ -659,6 +682,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8R851T10/V8-R851T10-LF1V109/FOTA-OTA/V8-R851T10-LF1V109.zip](http://as-update.cedock.com/apps/resource2/V8R851T10/V8-R851T10-LF1V109/FOTA-OTA/V8-R851T10-LF1V109.zip)
 
 <a id="platform-t615t01"></a>
+
 ### T615 / MT9615 (Global/EU) (T615T01) (`V8-T615T01-LF1V082`)
 
 - **Platform Identifier**: `T615T01`
@@ -687,6 +711,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8T615T01/V8-T615T01-LF1V082/FOTA-OTA/V8-T615T01-LF1V082.176126.zip](http://as-update.cedock.com/apps/resource2/V8T615T01/V8-T615T01-LF1V082/FOTA-OTA/V8-T615T01-LF1V082.176126.zip)
 
 <a id="platform-t615t02"></a>
+
 ### T615 / MT9615 (NA) (T615T02) (`V8-T615T02-LF1V073`)
 
 - **Platform Identifier**: `T615T02`
@@ -715,6 +740,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8T615T02/V8-T615T02-LF1V073/FOTA-OTA/V8-T615T02-LF1V073.518224.zip](http://as-update.cedock.com/apps/resource2/V8T615T02/V8-T615T02-LF1V073/FOTA-OTA/V8-T615T02-LF1V073.518224.zip)
 
 <a id="platform-t615t03"></a>
+
 ### T615 / MT9615 (R646) (T615T03) (`V8-T615T03-LF1V082`)
 
 - **Platform Identifier**: `T615T03`
@@ -743,6 +769,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V8T615T03/V8-T615T03-LF1V082/FOTA-OTA/V8-T615T03-LF1V082.502331.zip](http://as-update.cedock.com/apps/resource2/V8T615T03/V8-T615T03-LF1V082/FOTA-OTA/V8-T615T03-LF1V082.502331.zip)
 
 <a id="platform-t653t11"></a>
+
 ### Pentonic 700 (CN) (T653T11) (`V8-T653T11-LF1V751`)
 
 - **Platform Identifier**: `T653T11`
