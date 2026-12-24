@@ -49,6 +49,8 @@ Looking for a clean alternative TV launcher? [**Smart Home Launcher**](https://f
 > [!CAUTION]
 > **Anti-Scam Alert:** TCL Employees will **NEVER** contact you via PM. If someone asks for money or claims to be official support in a private chat, it is a **SCAM**. Read our [Safety & Anti-Scam Guide](safety.md).
 
+<!-- separator -->
+
 > [!WARNING]
 > **Non-Official Resource:** This is **NOT** an official TCL website. All administrators are volunteers. "TCL" is a registered trademark of **TCL Technology**. Read our full [Community Disclaimer](community.md).
 

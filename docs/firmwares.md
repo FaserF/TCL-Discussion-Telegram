@@ -52,6 +52,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0003t05"></a>
 ### T221 / MT21 (Google TV) (0003T05) (`V8-0003T05-LF1V242`)
+
 - **Platform Identifier**: `0003T05` (Alternative ID: `T221T01`)
 - **Hardware Architecture & SoC**: MediaTek MT21 (2K / FHD Google TV)
 - **Compatible TV Models (Selection)**: *S350G, S55H, 32S5400, S5400A (Google TV)*
@@ -70,6 +71,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0003t06"></a>
 ### T221 / MT21 (Android TV) (0003T06) (`V8-0003T06-LF1V085`)
+
 - **Platform Identifier**: `0003T06` (Alternative ID: `T221T02`)
 - **Hardware Architecture & SoC**: MediaTek MT21 (2K / FHD Android TV)
 - **Compatible TV Models (Selection)**: *S5200 (Late), 32S5400 (Android TV)*
@@ -88,6 +90,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0008t01"></a>
 ### R75P / RT75 (Global/EU) (0008T01) (`V8-0008T01-LF1V636`)
+
 - **Platform Identifier**: `0008T01` (Alternative ID: `R75PT01`)
 - **Hardware Architecture & SoC**: Realtek RT75 (G10 Platform, Entry-Mid 4K GTV)
 - **Compatible TV Models (Selection)**: *P8LS, P7L, V6D, T6D, U65A, P6K, P7K, V6C, T6C, C6KS, C6CS, U65/75, MQLED70K, P755, C655, C655 Pro, T7B, V6B, QLED780/810, QM51L, QM5K, Q51K, Q63K, S551G, Q651G*
@@ -124,6 +127,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0012t01"></a>
 ### Pentonic 700 (Global/EU) (0012T01) (`V8-0012T01-LF1V655`)
+
 - **Platform Identifier**: `0012T01` (Alternative ID: `T653T01`)
 - **Hardware Architecture & SoC**: MediaTek MT9653 / MT9618 (MT53), 4K 144Hz VRR
 - **Compatible TV Models (Selection)**: *X955, X955 Max (115"), C955, C855, C805, C765, C755, C745X2, C845X2, C7L, C6L, RM7L, X11K, C9K, C8K, C7K, C6K, P8K, T8C, 98C655, 85C655Pro, 98P745, 98P755*
@@ -151,6 +155,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0012t02"></a>
 ### Pentonic 700 (NA/LA) (0012T02) (`V8-0012T02-LF1V620`)
+
 - **Platform Identifier**: `0012T02` (Alternative ID: `T653T02`)
 - **Hardware Architecture & SoC**: MediaTek Pentonic 700 (G08 / N. America & LATAM)
 - **Compatible TV Models (Selection)**: *QM891G, QM851G, QM751G, Q651G, Q750G, S551G, RM7L, QM7L, Q77L, X11K, QM8K, QM7K, Q77K, QM6K, QM67K*
@@ -178,6 +183,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0012t03"></a>
 ### Pentonic 700 (Flagship) (0012T03) (`V8-0012T03-LF1V110`)
+
 - **Platform Identifier**: `0012T03` (Alternative ID: `T653T03`)
 - **Hardware Architecture & SoC**: MediaTek Pentonic 700 (G16)
 - **Compatible TV Models (Selection)**: *QM9K Series*
@@ -205,6 +211,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0013t02"></a>
 ### T800 (Amlogic G09) (0013T02) (`V8-0013T02-LF1V163`)
+
 - **Platform Identifier**: `0013T02` (Alternative ID: `T800T02`)
 - **Hardware Architecture & SoC**: Amlogic AMLT963D4 (G09, 5-Core A55 @ 1.5GHz / 1.9GHz DVFS, Mali-G57 MC1, 2GB DDR4-3200)
 - **Compatible TV Models (Selection)**: *C655, C655 Pro, P755, T7B, P7K, C6KS, 55P755*
@@ -232,6 +239,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0014t01"></a>
 ### Pentonic 600 (0014T01) (`V8-0014T01-LF1V001`)
+
 - **Platform Identifier**: `0014T01` (Alternative ID: `T658T01`)
 - **Hardware Architecture & SoC**: MediaTek MT9658 (Pentonic 600)
 - **Compatible TV Models (Selection)**: *C655 (Selected AP/LA Releases)*
@@ -259,6 +267,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0015t01"></a>
 ### Pentonic 800 (0015T01) (`V8-0015T01-LF1V025`)
+
 - **Platform Identifier**: `0015T01` (Alternative ID: `T655T01`)
 - **Hardware Architecture & SoC**: MediaTek MT9655 (MT55), Flagship 4K Mini-LED
 - **Compatible TV Models (Selection)**: *X11L, C8L, RM9L, QM8L (2026)*
@@ -286,6 +295,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0016t01"></a>
 ### G15 Platform (0016T01) (`V8-0016T01-LF1V042`)
+
 - **Platform Identifier**: `0016T01`
 - **Hardware Architecture & SoC**: 4K Google TV (G15 Platform)
 - **Compatible TV Models (Selection)**: *P8L, P8LS, U75/A/85A, A400/M/U/PRO (AP & LA), P8K, C6K (AP)*
@@ -313,6 +323,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0017t01"></a>
 ### Next-Gen G17 (0017T01) (`V8-0017T01-LF1V001`)
+
 - **Platform Identifier**: `0017T01`
 - **Hardware Architecture & SoC**: 4K Flagship Google TV (G17 Platform)
 - **Compatible TV Models (Selection)**: *Upcoming 2026/2027 Lineup*
@@ -340,6 +351,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-0018t01"></a>
 ### Next-Gen G18 (0018T01) (`V8-0018T01-LF1V001`)
+
 - **Platform Identifier**: `0018T01`
 - **Hardware Architecture & SoC**: 4K Flagship Google TV (G18 Platform)
 - **Compatible TV Models (Selection)**: *Upcoming Future Lineup*
@@ -358,6 +370,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-ms48est01"></a>
 ### MS48ES (MS48) (MS48EST01) (`V8-MS48EST01-LF1V001`)
+
 - **Platform Identifier**: `MS48EST01` (Alternative ID: `MS48ES`)
 - **Hardware Architecture & SoC**: MStar MS48 (2K FHD Legacy Android TV 7/8)
 - **Compatible TV Models (Selection)**: *S6000, S6800, F40, F50*
@@ -385,6 +398,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-ms6488t01"></a>
 ### MS6488 (MS84) (MS6488T01) (`V8-MS6488T01-LF1V001`)
+
 - **Platform Identifier**: `MS6488T01` (Alternative ID: `MS6488`)
 - **Hardware Architecture & SoC**: MStar MSD6488 (4K Legacy Android TV 7/8)
 - **Compatible TV Models (Selection)**: *C1, P1 Series*
@@ -412,6 +426,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-ms6586t02"></a>
 ### MS6586 (MS86) (MS6586T02) (`V8-MS6586T02-LF1V001`)
+
 - **Platform Identifier**: `MS6586T02` (Alternative ID: `MS6586T01`)
 - **Hardware Architecture & SoC**: MStar MSD6586 (4K Android TV 7/8/9)
 - **Compatible TV Models (Selection)**: *C2, P2, P6, C4, C6, DP660, EP640, EP660*
@@ -439,6 +454,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-ms6886t02"></a>
 ### MS6886 (MS88) (MS6886T02) (`V8-MS6886T02-LF1V001`)
+
 - **Platform Identifier**: `MS6886T02` (Alternative ID: `MS6886T01`)
 - **Hardware Architecture & SoC**: MStar MSD6886 (4K Android TV 9/11)
 - **Compatible TV Models (Selection)**: *EC780, X815, C815 (Early), EP680*
@@ -466,6 +482,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-nt67t01"></a>
 ### Novatek NT67 (NT67T01) (`V8-NT67T01-LF1V001`)
+
 - **Platform Identifier**: `NT67T01` (Alternative ID: `NT67`)
 - **Hardware Architecture & SoC**: Novatek NT72671 / NT72673 (Android TV)
 - **Compatible TV Models (Selection)**: *Thomson / TCL Regional Android TV Series*
@@ -493,6 +510,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-r41kt01"></a>
 ### R41K (R41KT01) (`V8-R41KT01-LF1V343`)
+
 - **Platform Identifier**: `R41KT01`
 - **Hardware Architecture & SoC**: Realtek RTD2841K Entry Legacy (Android TV 9/11)
 - **Compatible TV Models (Selection)**: *S6500 Series, 32S60AI, ES560*
@@ -520,6 +538,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-r51at01"></a>
 ### RT51 / AT51 (R51AT01) (`V8-R51AT01-LF1V315`)
+
 - **Platform Identifier**: `R51AT01`
 - **Hardware Architecture & SoC**: Realtek RT51 (Legacy Android TV)
 - **Compatible TV Models (Selection)**: *P725, C725, P615, P635*
@@ -547,6 +566,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-r51mt02"></a>
 ### R51M (Android TV) (R51MT02) (`V8-R51MT02-LF1V267`)
+
 - **Platform Identifier**: `R51MT02` (Alternative ID: `R51MT06`)
 - **Hardware Architecture & SoC**: Realtek RTD2851 / R51M (4K Android TV)
 - **Compatible TV Models (Selection)**: *C715, C815, P715 (Android TV)*
@@ -574,6 +594,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-r51mt05"></a>
 ### R51M (Google TV) (R51MT05) (`V8-R51MT05-LF1V652`)
+
 - **Platform Identifier**: `R51MT05`
 - **Hardware Architecture & SoC**: Realtek RTD2851 / R51M (4K Google TV)
 - **Compatible TV Models (Selection)**: *C645, C635, P745 (Google TV)*
@@ -601,6 +622,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-r851t02"></a>
 ### R851 (Google TV) (R851T02) (`V8-R851T02-LF1V653`)
+
 - **Platform Identifier**: `R851T02`
 - **Hardware Architecture & SoC**: Realtek RTD2851 / R851 (4K Google TV)
 - **Compatible TV Models (Selection)**: *C728, C825, C735 (Early Google TV)*
@@ -619,6 +641,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-r851t10"></a>
 ### R851 (Android TV) (R851T10) (`V8-R851T10-LF1V109`)
+
 - **Platform Identifier**: `R851T10`
 - **Hardware Architecture & SoC**: Realtek RTD2851 / R851 (4K Android TV)
 - **Compatible TV Models (Selection)**: *C715, C815 (Android TV)*
@@ -637,6 +660,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-t615t01"></a>
 ### T615 / MT9615 (Global/EU) (T615T01) (`V8-T615T01-LF1V082`)
+
 - **Platform Identifier**: `T615T01`
 - **Hardware Architecture & SoC**: MediaTek MT9615 (4K 120/144Hz)
 - **Compatible TV Models (Selection)**: *C845, C835, C735, C825, C728, C645 (Late), P745*
@@ -664,6 +688,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-t615t02"></a>
 ### T615 / MT9615 (NA) (T615T02) (`V8-T615T02-LF1V073`)
+
 - **Platform Identifier**: `T615T02`
 - **Hardware Architecture & SoC**: MediaTek MT9615 (4K 120/144Hz NA)
 - **Compatible TV Models (Selection)**: *Q7 (2023 NA Series)*
@@ -691,6 +716,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-t615t03"></a>
 ### T615 / MT9615 (R646) (T615T03) (`V8-T615T03-LF1V082`)
+
 - **Platform Identifier**: `T615T03`
 - **Hardware Architecture & SoC**: MediaTek MT9615 (4K 120/144Hz Mini-LED)
 - **Compatible TV Models (Selection)**: *R646 (2021 Flagship Mini-LED)*
@@ -718,6 +744,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 
 <a id="platform-t653t11"></a>
 ### Pentonic 700 (CN) (T653T11) (`V8-T653T11-LF1V751`)
+
 - **Platform Identifier**: `T653T11`
 - **Hardware Architecture & SoC**: MediaTek MT9653 / MT5879 (Pentonic 700 China Market)
 - **Compatible TV Models (Selection)**: *R675C, FF-CN-MT9653-R675C (`tclmt5879cn`, Project ID `12061`)*
