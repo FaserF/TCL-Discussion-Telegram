@@ -23,3 +23,4 @@ Stay updated with the latest firmware releases and join technical discussions.
 Other relevant projects from the community.
 
 *   **AegisBot** - A professional Telegram bot project designed to enhance the community experience with advanced features. (Private / Work In Progress)
+*   [**Smart Home Launcher**](https://faserf.github.io/smarthome-launcher/) ([GitHub](https://github.com/FaserF/smarthome-launcher)) - Open-source Google TV-style launcher for Android TV / TCL TVs with native media hubs and optional Home Assistant integration. Built as a personal smart home project that anyone is welcome to fork and customize.

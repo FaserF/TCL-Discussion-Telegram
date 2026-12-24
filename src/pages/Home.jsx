@@ -1,7 +1,7 @@
 // @allow-responsive-stacking
 import React from 'react';
 import { motion } from 'motion/react';
-import { Download, Bot, MessageCircle, ArrowRight, ShieldAlert, Cpu, Layers, Zap, MessageSquare, Megaphone, Headphones, ExternalLink, Heart } from 'lucide-react';
+import { Download, Bot, MessageCircle, ArrowRight, ShieldAlert, Cpu, Layers, Zap, MessageSquare, Megaphone, Headphones, ExternalLink, Heart, Tv } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import TelegramWidget from '../components/TelegramWidget';
 
@@ -200,6 +200,41 @@ const Home = ({ theme }) => {
                             </div>
                         </div>
                     </motion.div>
+                </section>
+
+                <section className="max-w-7xl mx-auto px-4 mt-12 sm:mt-16">
+                    <div className="glass p-6 sm:p-8 rounded-2xl border border-black/5 dark:border-white/5 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                        <div className="flex items-start gap-4 max-w-2xl">
+                            <div className="w-10 h-10 shrink-0 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-tcl-red">
+                                <Tv className="w-5 h-5" />
+                            </div>
+                            <div>
+                                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 mb-1">Community Open-Source Tip</p>
+                                <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-1">Smart Home Launcher</h3>
+                                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    An open-source Google TV-style launcher for Android TV / TCL TVs with native media hubs and optional Home Assistant integration — built as a personal project anyone can freely fork.
+                                </p>
+                            </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-3 shrink-0">
+                            <a
+                                href="https://faserf.github.io/smarthome-launcher/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-4 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-gray-900 dark:text-white text-xs font-bold hover:border-tcl-red/30 hover:text-tcl-red transition-colors flex items-center gap-1.5"
+                            >
+                                Website <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                            <a
+                                href="https://github.com/FaserF/smarthome-launcher"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-4 py-2 rounded-xl border border-black/10 dark:border-white/10 text-gray-600 dark:text-gray-300 text-xs font-bold hover:text-tcl-red hover:border-tcl-red/30 transition-colors flex items-center gap-1.5"
+                            >
+                                GitHub <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                        </div>
+                    </div>
                 </section>
             </div>
         </div>
