@@ -1,17 +1,16 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=3b82f6&height=200&section=header&text=TCL-Discussion-Telegram&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=MkDocs%20Material%20documentation%20site%20and%20automated%20TCL%20Smart%20TV%20firmware%20tracker%20with%20Tel...&descAlignY=68&descSize=18" alt="TCL-Discussion-Telegram Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/TCL-Discussion-Telegram" alt="TCL-Discussion-Telegram Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # TCL-Discussion-Telegram
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/TCL-Discussion-Telegram/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/TCL-Discussion-Telegram/actions/workflows/ci.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/FaserF/TCL-Discussion-Telegram?style=flat-square)](https://github.com/FaserF/TCL-Discussion-Telegram/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/TCL-Discussion-Telegram/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/TCL-Discussion-Telegram/actions/workflows/ci.yml)
+[![Last Commit](https://img.shields.io/github/last-commit/FaserF/TCL-Discussion-Telegram?style=flat-square)](https://github.com/FaserF/TCL-Discussion-Telegram/commits)
 [![License](https://img.shields.io/github/license/FaserF/TCL-Discussion-Telegram.svg?style=flat-square)](LICENSE)
-[![Hermes Agent](https://img.shields.io/badge/managed_by-Hermes_Fleet_AI-blue.svg)](https://github.com/apps/faserf-hermes-agent)
 [![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/TCL-Discussion-Telegram/)
 <!-- ha-marketplace:exclude-end -->
 
@@ -19,16 +18,13 @@ MkDocs Material documentation site and automated TCL Smart TV firmware tracker w
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/TCL-Discussion-Telegram/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [❓ FAQ](https://faserf.github.io/TCL-Discussion-Telegram/faq/) |
-| [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/TCL-Discussion-Telegram/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [❓ FAQ](https://faserf.github.io/TCL-Discussion-Telegram/faq/) · [🛡️ Security](SECURITY.md) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## 📖 Documentation & Guides
+## 📖 Website, Live Demo & Documentation
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/TCL-Discussion-Telegram/](https://faserf.github.io/TCL-Discussion-Telegram/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the website & interactive documentation at **[https://faserf.github.io/TCL-Discussion-Telegram/](https://faserf.github.io/TCL-Discussion-Telegram/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
 [❓ FAQ](https://faserf.github.io/TCL-Discussion-Telegram/faq/) · [🛡️ Security](https://faserf.github.io/TCL-Discussion-Telegram/security/) · [📄 Administration](https://faserf.github.io/TCL-Discussion-Telegram/administration/) · [📄 Chipsets](https://faserf.github.io/TCL-Discussion-Telegram/chipsets/) · [📄 Community](https://faserf.github.io/TCL-Discussion-Telegram/community/) · [📄 Contributing](https://faserf.github.io/TCL-Discussion-Telegram/contributing/) · [📄 Contribution Ota](https://faserf.github.io/TCL-Discussion-Telegram/contribution-ota/) · [📄 Distribution](https://faserf.github.io/TCL-Discussion-Telegram/distribution/)
 <!-- readme:docs-end -->

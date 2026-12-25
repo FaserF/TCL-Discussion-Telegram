@@ -1,16 +1,8 @@
 name: Deploy Docs
 
 on:
-  push:
-    branches: [main, master]
-    paths:
-      - "docs/**"
-      - "frontend/**"
-      - "custom_components/*/static/**"
-      - ".pages.yml"
-      - "README.md"
-      - "CHANGELOG.md"
-      - ".github/workflows/deploy_docs.yml"
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +16,7 @@ concurrency:
 
 jobs:
   deploy:
-    uses: FaserF/repo-template/.github/workflows/reusable-pages.yml@main
+    uses: FaserF/repo-template/.github/workflows/reusable-pages.yml@v11
     with:
-      template_ref: "main"
+      config_path: .pages.yml
+      node_version: "24"
