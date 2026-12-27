@@ -10,7 +10,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 > 💡 **Automated Verification & Integrity Guarantee**  
 > All firmware binaries listed below are verified through server-side MD5 signatures, SHA-256 cryptographic hashes, and IEEE 802.3 32-bit CRC32 checksums. Deep technical build properties are extracted via non-destructive byte-range inspection.
 
-*Last database update: `2026-12-26T10:50:55.199708+00:00` UTC*
+*Last database update: `2026-12-27T10:58:56.734860+00:00` UTC*
 
 ---
 
@@ -314,7 +314,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 <a id="platform-0017t01"></a>
 ### G17 (0017T01) (`V8-0017T01-LF1V001`)
 - **Platform Identifier**: `0017T01`
-- **Hardware Architecture & SoC**: 4K Flagship Google TV (G17 Platform)
+- **Hardware Architecture & SoC**: 4K Google TV (G17 Platform)
 - **Compatible TV Models (Selection)**: *Upcoming 2026/2027 Lineup*
 - **Package Type**: `Full OTA (ZIP)` · **Size**: `1.85 GB` · **Release Date**: `2026-08-01` · **Region**: `EU`
 - **FOTA Verification Status**: `Checked (Static Mirror)`
@@ -324,7 +324,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Firmware Packages & Downloads**:
   - 📦 **OTA Package (ZIP)** (for TV menu update): [V8-0017T01-LF1V001.zip](http://eu-update.cedock.com/apps/resource2/V80017T01/V8-0017T01-LF1V001/FOTA-OTA/V8-0017T01-LF1V001.397994.zip) (`1.85 GB`)
   - 🛠️ **Recovery Image (PKG/IMG)**: *No separate factory recovery image on official servers (install via OTA ZIP).*
-- **Official Changelog / Server Notes**: G17 (0017T01) official software release: System stability, kernel performance optimizations, and security patches.
+- **Official Changelog / Server Notes**: Next-Gen G17 (0017T01) official software release: System stability, kernel performance optimizations, and security patches.
 - **Extracted Android Build Properties**:
   - **Android OS Version**: `Android 11` (Android TV (ATV))
   - **GMS Package**: `Android_11_ATV`
@@ -341,7 +341,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 <a id="platform-0018t01"></a>
 ### G18 (0018T01) (`V8-0018T01-LF1V001`)
 - **Platform Identifier**: `0018T01`
-- **Hardware Architecture & SoC**: 4K Flagship Google TV (G18 Platform)
+- **Hardware Architecture & SoC**: 4K Google TV (G18 Platform)
 - **Compatible TV Models (Selection)**: *Upcoming Future Lineup*
 - **Package Type**: `Full OTA (ZIP)` · **Size**: `—` · **Release Date**: `—` · **Region**: `EU`
 - **FOTA Verification Status**: `Checked (Static Mirror)`
