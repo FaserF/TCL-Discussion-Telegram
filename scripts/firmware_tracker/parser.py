@@ -147,7 +147,7 @@ def load_existing_platforms() -> dict[str, dict[str, Any]]:
                     )
                 }
         return res
-    except Exception:
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError, TypeError, AttributeError):
         return {}
 
 
@@ -162,7 +162,7 @@ def load_firmware_history() -> dict[str, list[dict[str, Any]]]:
         if "history" in data and isinstance(data["history"], dict):
             return data["history"]
         return {k: v for k, v in data.items() if isinstance(v, list)}
-    except Exception:
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError, TypeError, AttributeError):
         return {}
 
 

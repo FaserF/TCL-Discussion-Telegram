@@ -10,6 +10,7 @@ import hmac
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 import uuid
 import xml.etree.ElementTree as ET
@@ -17,9 +18,25 @@ from datetime import UTC, datetime
 from typing import Any
 from urllib.parse import urlparse
 
-from .cn_url_utils import inspect_manual_firmware_url as inspect_manual_firmware_url
-from .cn_url_utils import parse_firmware_url as parse_firmware_url
-from .cn_url_utils import validate_firmware_url as validate_firmware_url
+from .cn_url_utils import (
+    inspect_manual_firmware_url,
+    parse_firmware_url,
+    validate_firmware_url,
+)
+
+__all__ = [
+    "build_huan_upgrade_xml",
+    "compute_huan_sign",
+    "compute_tcl1_hmac_sha256",
+    "inspect_manual_firmware_url",
+    "is_cn_platform",
+    "parse_firmware_url",
+    "parse_huan_upgrade_response",
+    "query_huan_cn_fota",
+    "query_leiniao_tdp",
+    "resolve_cn_target",
+    "validate_firmware_url",
+]
 from .config import (
     CN_KNOWN_PROJECTS,
     CN_TDP_ENDPOINT,
@@ -233,7 +250,7 @@ def query_huan_cn_fota(
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return parse_huan_upgrade_response(resp.read(), region="cn")
-    except Exception:
+    except (urllib.error.URLError, OSError, ValueError):
         return None
 
 
@@ -322,7 +339,13 @@ def query_leiniao_tdp(
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             raw = json.loads(resp.read().decode("utf-8"))
-    except Exception:
+    except (
+        urllib.error.URLError,
+        OSError,
+        json.JSONDecodeError,
+        UnicodeDecodeError,
+        ValueError,
+    ):
         return None
 
     if not isinstance(raw, dict):

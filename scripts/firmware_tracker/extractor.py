@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import io
 import struct
+import urllib.error
 import urllib.request
 import zipfile
 import zlib
@@ -13,7 +14,7 @@ from typing import Any
 
 from .fota_client import construct_recovery_cdn_urls
 from .models import ExtractedBuildDetails, PlatformEntry
-from .ota_metadata import parse_ota_metadata_text as parse_ota_metadata_text
+from .ota_metadata import parse_ota_metadata_text
 from .parser import record_firmware_history_entry
 
 
@@ -53,12 +54,12 @@ def extract_metadata_from_zip_bytes(zip_bytes: bytes) -> ExtractedBuildDetails |
     try:
         with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
             for item in zf.namelist():
-                if item.endswith("META-INF/com/android/metadata") or item.endswith("metadata"):
+                if item.endswith(("META-INF/com/android/metadata", "metadata")):
                     with zf.open(item) as f:
                         txt = f.read().decode("utf-8", errors="ignore")
                         return parse_ota_metadata_text(txt)
-    except Exception:
-        pass
+    except (zipfile.BadZipFile, OSError, ValueError, KeyError, RuntimeError):
+        return None
     return None
 
 
@@ -73,7 +74,7 @@ def _is_host_dead(url: str) -> bool:
 
         host = urlparse(url).netloc
         return host in _DEAD_HOSTS
-    except Exception:
+    except ValueError:
         return True
 
 
@@ -84,8 +85,8 @@ def _mark_host_dead(url: str) -> None:
         host = urlparse(url).netloc
         if host:
             _DEAD_HOSTS.add(host)
-    except Exception:
-        pass
+    except ValueError:
+        return
 
 
 def fetch_remote_zip_metadata_range(url: str, timeout: float = 1.5) -> ExtractedBuildDetails | None:
@@ -108,7 +109,7 @@ def fetch_remote_zip_metadata_range(url: str, timeout: float = 1.5) -> Extracted
     try:
         with urllib.request.urlopen(req_tail, timeout=timeout) as resp:
             tail_data = resp.read()
-    except Exception as exc:
+    except (urllib.error.URLError, OSError, ValueError) as exc:
         # If host timed out or connection refused, mark host dead
         err_msg = str(exc).lower()
         if (
@@ -127,20 +128,20 @@ def fetch_remote_zip_metadata_range(url: str, timeout: float = 1.5) -> Extracted
             with urllib.request.urlopen(req_head, timeout=timeout) as resp:
                 head_data = resp.read()
                 return extract_metadata_from_zip_bytes(head_data)
-        except Exception:
+        except (urllib.error.URLError, OSError, ValueError):
             return None
 
     files = parse_zip_central_directory(tail_data)
     target_name = None
     for fn in files:
-        if fn.endswith("META-INF/com/android/metadata") or fn.endswith("metadata") or fn.endswith("build.prop"):
+        if fn.endswith(("META-INF/com/android/metadata", "metadata", "build.prop")):
             target_name = fn
             break
 
     if not target_name:
         return extract_metadata_from_zip_bytes(tail_data)
 
-    method, c_size, u_size, offset = files[target_name]
+    method, c_size, _u_size, offset = files[target_name]
 
     req_range = urllib.request.Request(url, headers={**headers, "Range": f"bytes={offset}-{offset + c_size + 256}"})
     try:
@@ -157,8 +158,8 @@ def fetch_remote_zip_metadata_range(url: str, timeout: float = 1.5) -> Extracted
                     decomp_txt = comp_data.decode("utf-8", errors="ignore")
 
                 return parse_ota_metadata_text(decomp_txt)
-    except Exception:
-        pass
+    except (urllib.error.URLError, OSError, struct.error, zlib.error, ValueError):
+        return None
 
     return None
 
@@ -189,7 +190,7 @@ def probe_remote_recovery_package(urls: list[str], timeout: float = 1.5) -> tupl
                         else:
                             size_str = f"{sz_bytes / (1024**2):.1f} MB"
                     return (u, size_str)
-        except Exception as exc:
+        except (urllib.error.URLError, OSError, ValueError) as exc:
             err_msg = str(exc).lower()
             if (
                 "timed out" in err_msg

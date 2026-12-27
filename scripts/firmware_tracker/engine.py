@@ -385,9 +385,8 @@ def run(
             elif c_cat == "Beta / Test Build (RC)":
                 if not best_beta:
                     best_beta = cand
-            elif c_cat == "Manufacturing / Pre-production (Test)":
-                if not best_test:
-                    best_test = cand
+            elif c_cat == "Manufacturing / Pre-production (Test)" and not best_test:
+                best_test = cand
 
         stable_rel = build_channel_release(best_stable, pid, reg)
         beta_rel = build_channel_release(best_beta, pid, reg)

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 import zlib
@@ -119,7 +120,7 @@ def _single_fota_query(
                 "build_number": build_num.strip(),
                 "region": region,
             }
-    except Exception:
+    except (urllib.error.URLError, OSError, ET.ParseError, ValueError):
         return None
 
 

@@ -420,8 +420,10 @@ def write_markdown(
     lines += [
         "---",
         "",
-        "*Generated automatically by [`scripts/fetch_firmwares.py`]"
-        "(https://github.com/FaserF/TCL-Discussion-Telegram/blob/main/scripts/fetch_firmwares.py)*",
+        (
+            "*Generated automatically by [`scripts/fetch_firmwares.py`]"
+            "(https://github.com/FaserF/TCL-Discussion-Telegram/blob/main/scripts/fetch_firmwares.py)*"
+        ),
     ]
 
     MD_OUT.write_text("\n".join(lines), encoding="utf-8")
@@ -443,7 +445,7 @@ def update_news_json(updated_releases: list[PlatformEntry], generated_at: str) -
                 items = old
             elif isinstance(old, dict) and "news" in old:
                 items = old["news"]
-        except Exception:
+        except (OSError, json.JSONDecodeError, UnicodeDecodeError):
             items = []
 
     for entry in updated_releases:

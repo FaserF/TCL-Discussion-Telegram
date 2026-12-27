@@ -102,9 +102,9 @@ def parse_firmware_url(url: str) -> dict[str, Any] | None:
                 release_type = "Incremental OTA"
             elif kind in ("pkg", "img"):
                 release_type = "IMG / PKG Recovery"
-    elif host.startswith("na-") or host.startswith("na."):
+    elif host.startswith(("na-", "na.")):
         region = "NA"
-    elif host.startswith("as-") or host.startswith("as."):
+    elif host.startswith(("as-", "as.")):
         region = "AS"
 
     rel_cat, is_test = classify_firmware_release(version, release_type, "")

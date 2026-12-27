@@ -21,6 +21,7 @@ if is_pr and head_ref:
         ["git", "merge", f"origin/{base_ref}", "--no-commit", "--no-ff"],
         capture_output=True,
         text=True,
+        check=False,
     )
     if res.returncode != 0:
         print(
@@ -48,7 +49,7 @@ if is_pr and head_ref:
 
     # Check status and commit
     status = subprocess.run(
-        ["git", "status", "--porcelain"], capture_output=True, text=True
+        ["git", "status", "--porcelain"], capture_output=True, text=True, check=False
     ).stdout.strip()
     if status:
         subprocess.run(["git", "add", "."], check=True)

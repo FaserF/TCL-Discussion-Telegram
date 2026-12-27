@@ -7,6 +7,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import urllib.error
 import urllib.request
 
 from .config import DOCS_BASE_URL
@@ -118,7 +119,7 @@ def send_telegram_update(entry: PlatformEntry) -> bool:
         )
         with urllib.request.urlopen(req, timeout=10) as resp:
             return resp.status == 200
-    except Exception as e:
+    except (urllib.error.URLError, OSError, ValueError) as e:
         print(f"[Telegram Alert] Error broadcasting update for {entry.platform}: {e}")
         return False
 
@@ -191,5 +192,11 @@ def check_and_report_ci_api_failure(
         with urllib.request.urlopen(req_post, timeout=10) as resp:
             if resp.status in (200, 201):
                 print(f"[CI Alert] Successfully created GitHub issue: '{issue_title}'")
-    except Exception as e:
+    except (
+        urllib.error.URLError,
+        OSError,
+        json.JSONDecodeError,
+        UnicodeDecodeError,
+        ValueError,
+    ) as e:
         print(f"[CI Alert] Failed to query or create GitHub issue: {e}")

@@ -36,7 +36,7 @@ def fetch_latest_post(channel="tclupdates"):
         link = link_tag["href"] if link_tag else f"https://t.me/{channel}"
 
         return {"text": text, "link": link}
-    except Exception as e:
+    except (requests.RequestException, ValueError, KeyError, AttributeError, TypeError) as e:
         print(f"Error fetching telegram: {e}")
         return None
 
