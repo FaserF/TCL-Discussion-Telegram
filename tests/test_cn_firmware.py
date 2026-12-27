@@ -17,7 +17,7 @@ SCRIPTS_DIR = REPO_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from firmware_tracker import (  # noqa: E402
+from firmware_tracker import (
     build_channel_release,
     build_huan_upgrade_xml,
     check_tv_fota,
@@ -34,7 +34,7 @@ from firmware_tracker import (  # noqa: E402
     validate_firmware_url,
     write_markdown,
 )
-from firmware_tracker.models import PlatformEntry  # noqa: E402
+from firmware_tracker.models import PlatformEntry
 
 SAMPLE_CN_URL = (
     "https://file-fota-tv.api.leiniao.com/2026/10/12/full/ab/d61e1b75fb/"
@@ -204,7 +204,6 @@ def test_check_tv_fota_cn_isolation() -> None:
 
     def fake_single(region: str, model_id: str, ver: str, timeout: float = 1.5):
         called_regions.append(region)
-        return None
 
     with (
         patch("firmware_tracker.fota_client.query_huan_cn_fota", return_value=None),

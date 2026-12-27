@@ -22,7 +22,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from firmware_tracker import (  # noqa: E402
+from firmware_tracker import (
     inspect_manual_firmware_url,
     process_firmware_extractions_sequentially,
     resolve_cn_target,
