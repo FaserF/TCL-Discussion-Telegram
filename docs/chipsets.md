@@ -20,8 +20,8 @@ TCL platforms are grouped by System-on-Chip (SoC) hardware families and year of 
 | **Pentonic 700 (CN)** | **T653T11** | R675C, FF-CN-MT9653-R675C (`tcl_mt5879_cn`, Project ID `12061`) | MediaTek MT9653 / MT5879 (Pentonic 700 China Market) |
 | **Pentonic 600** | **0014T01** (`T658T01`) | C655 (Selected AP/LA Releases) | MediaTek MT9658 (Pentonic 600) |
 | **G15 Platform** | **0016T01** | P8L, P8LS, U75/A/85A, A400/M/U/PRO (AP & LA), P8K, C6K (AP) | 4K Google TV (G15 Platform) |
-| **Next-Gen G17** | **0017T01** | Upcoming 2026/2027 Lineup | 4K Flagship Google TV (G17 Platform) |
-| **Next-Gen G18** | **0018T01** | Upcoming Future Lineup | 4K Flagship Google TV (G18 Platform) |
+| **G17** | **0017T01** | Upcoming 2026/2027 Lineup | 4K Google TV (G17 Platform) |
+| **G18** | **0018T01** | Upcoming Future Lineup | 4K Google TV (G18 Platform) |
 | **T800 (Amlogic G09)** | **0013T02** (`T800T02`, `0013T01`, `0013T03`) | C655, C655 Pro, P755, T7B, P7K, C6KS, 55P755 | Amlogic AMLT963D4 (G09, 5-Core A55 @ 1.5GHz / 1.9GHz DVFS, Mali-G57 MC1, 2GB DDR4-3200) |
 | **T615 / MT9615 (Global/EU)** | **T615T01** | C845, C835, C735, C825, C728, C645 (Late), P745 | MediaTek MT9615 (4K 120/144Hz) |
 | **T615 / MT9615 (NA)** | **T615T02** | Q7 (2023 NA Series) | MediaTek MT9615 (4K 120/144Hz NA) |

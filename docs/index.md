@@ -14,6 +14,7 @@ The community-driven technical hub for the **TCL Discussion** Telegram group. Fi
 ## Quick Start
 
 - **Installation Guides:** Understand the difference between **Local Update (OTA)** and **IMG Flash** in the [Installation Guides](guides.md).
+- **R51MT02 to Google TV Switch:** Guide for switching ATV models to Google TV in [RT51 GTV Switch](rt51-gtv-switch.md).
 - **Chipset Reference:** Identify your platform (SoC) and regional equivalents in the [Chipset Reference](chipsets.md).
 - **External Links & Tools:** Browse official TCL support portals and community projects on the [External Links](links.md) page.
 

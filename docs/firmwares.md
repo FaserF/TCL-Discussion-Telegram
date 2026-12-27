@@ -28,8 +28,8 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 | [`0014T01`](#platform-0014t01) | **Pentonic 600 (0014T01)** | `V8-0014T01-LF1V001` | `Android 12` | `2026-04-15` | `6ab8bcb0...` · `29089377...` · `0xBE1D6323` | [:material-download: OTA (ZIP)](http://eu-update.cedock.com/apps/resource2/V80014T01/V8-0014T01-LF1V001/FOTA-OTA/V8-0014T01-LF1V001.341571.zip) |
 | [`0015T01`](#platform-0015t01) | **Pentonic 800 (0015T01)** | `V8-0015T01-LF1V025` | `Android 14` | `2026-02` | `89b01dae...` · `95edd608...` · `0xE46C147A` | [:material-download: OTA (ZIP)](http://eu-update.cedock.com/apps/resource2/V80015T01/V8-0015T01-LF1V025/FOTA-OTA/V8-0015T01-LF1V025.156484.zip) |
 | [`0016T01`](#platform-0016t01) | **G15 Platform (0016T01)** | `V8-0016T01-LF1V042` | `Android 12` | `2026-03` | `f7c9b771...` · `c2d41ccd...` · `0xE56EA4C9` | [:material-download: OTA (ZIP)](http://eu-update.cedock.com/apps/resource2/V80016T01/V8-0016T01-LF1V042/FOTA-OTA/V8-0016T01-LF1V042.779776.zip) |
-| [`0017T01`](#platform-0017t01) | **Next-Gen G17 (0017T01)** | `V8-0017T01-LF1V001` | `Android 11` | `2026-08-01` | `88fc0377...` · `4d6cf740...` · `0x63E27B9A` | [:material-download: OTA (ZIP)](http://eu-update.cedock.com/apps/resource2/V80017T01/V8-0017T01-LF1V001/FOTA-OTA/V8-0017T01-LF1V001.397994.zip) |
-| [`0018T01`](#platform-0018t01) | **Next-Gen G18 (0018T01)** | `V8-0018T01-LF1V001` | `—` | `—` | — · `0a19bf5d...` · `0x5150E507` | [:material-download: OTA (ZIP)](http://eu-update.cedock.com/apps/resource2/V80018T01/V8-0018T01-LF1V001/FOTA-OTA/V8-0018T01-LF1V001.zip) |
+| [`0017T01`](#platform-0017t01) | **G17 (0017T01)** | `V8-0017T01-LF1V001` | `Android 11` | `2026-08-01` | `88fc0377...` · `4d6cf740...` · `0x63E27B9A` | [:material-download: OTA (ZIP)](http://eu-update.cedock.com/apps/resource2/V80017T01/V8-0017T01-LF1V001/FOTA-OTA/V8-0017T01-LF1V001.397994.zip) |
+| [`0018T01`](#platform-0018t01) | **G18 (0018T01)** | `V8-0018T01-LF1V001` | `—` | `—` | — · `0a19bf5d...` · `0x5150E507` | [:material-download: OTA (ZIP)](http://eu-update.cedock.com/apps/resource2/V80018T01/V8-0018T01-LF1V001/FOTA-OTA/V8-0018T01-LF1V001.zip) |
 | [`MS48EST01`](#platform-ms48est01) | **MS48ES (MS48) (MS48EST01)** | `V8-MS48EST01-LF1V001` | `Android 11` | `2023-05-14` | `e7e97e82...` · `d1481303...` · `0x0DFE8680` | [:material-download: OTA (ZIP)](http://eu-update.cedock.com/apps/resource2/V8MS48EST01/V8-MS48EST01-LF1V001/FOTA-OTA/V8-MS48EST01-LF1V001.320761.zip) |
 | [`MS6488T01`](#platform-ms6488t01) | **MS6488 (MS84) (MS6488T01)** | `V8-MS6488T01-LF1V001` | `Android 11` | `2023-05-14` | `56a42bdb...` · `3b5e0c56...` · `0x82E66CAE` | [:material-download: OTA (ZIP)](http://eu-update.cedock.com/apps/resource2/V8MS6488T01/V8-MS6488T01-LF1V001/FOTA-OTA/V8-MS6488T01-LF1V001.609016.zip) |
 | [`MS6586T02`](#platform-ms6586t02) | **MS6586 (MS86) (MS6586T02)** | `V8-MS6586T02-LF1V001` | `Android 11` | `2023-05-14` | `8bd785fb...` · `c14e9c9a...` · `0xD603A75F` | [:material-download: OTA (ZIP)](http://eu-update.cedock.com/apps/resource2/V8MS6586T02/V8-MS6586T02-LF1V001/FOTA-OTA/V8-MS6586T02-LF1V001.639602.zip) |
@@ -312,7 +312,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80016T01/V8-0016T01-LF1V042/FOTA-OTA/V8-0016T01-LF1V042.779776.zip](http://as-update.cedock.com/apps/resource2/V80016T01/V8-0016T01-LF1V042/FOTA-OTA/V8-0016T01-LF1V042.779776.zip)
 
 <a id="platform-0017t01"></a>
-### Next-Gen G17 (0017T01) (`V8-0017T01-LF1V001`)
+### G17 (0017T01) (`V8-0017T01-LF1V001`)
 - **Platform Identifier**: `0017T01`
 - **Hardware Architecture & SoC**: 4K Flagship Google TV (G17 Platform)
 - **Compatible TV Models (Selection)**: *Upcoming 2026/2027 Lineup*
@@ -324,7 +324,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Firmware Packages & Downloads**:
   - 📦 **OTA Package (ZIP)** (for TV menu update): [V8-0017T01-LF1V001.zip](http://eu-update.cedock.com/apps/resource2/V80017T01/V8-0017T01-LF1V001/FOTA-OTA/V8-0017T01-LF1V001.397994.zip) (`1.85 GB`)
   - 🛠️ **Recovery Image (PKG/IMG)**: *No separate factory recovery image on official servers (install via OTA ZIP).*
-- **Official Changelog / Server Notes**: Next-Gen G17 (0017T01) official software release: System stability, kernel performance optimizations, and security patches.
+- **Official Changelog / Server Notes**: G17 (0017T01) official software release: System stability, kernel performance optimizations, and security patches.
 - **Extracted Android Build Properties**:
   - **Android OS Version**: `Android 11` (Android TV (ATV))
   - **GMS Package**: `Android_11_ATV`
@@ -339,7 +339,7 @@ Welcome to the official **TCL Smart TV Firmware Hub**. This catalog tracks, aggr
 - **Asia-Pacific (AS) CDN**: [http://as-update.cedock.com/apps/resource2/V80017T01/V8-0017T01-LF1V001/FOTA-OTA/V8-0017T01-LF1V001.397994.zip](http://as-update.cedock.com/apps/resource2/V80017T01/V8-0017T01-LF1V001/FOTA-OTA/V8-0017T01-LF1V001.397994.zip)
 
 <a id="platform-0018t01"></a>
-### Next-Gen G18 (0018T01) (`V8-0018T01-LF1V001`)
+### G18 (0018T01) (`V8-0018T01-LF1V001`)
 - **Platform Identifier**: `0018T01`
 - **Hardware Architecture & SoC**: 4K Flagship Google TV (G18 Platform)
 - **Compatible TV Models (Selection)**: *Upcoming Future Lineup*
