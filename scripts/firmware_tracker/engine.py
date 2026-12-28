@@ -12,6 +12,7 @@ from typing import Any
 
 from .alerts import check_and_report_ci_api_failure, send_telegram_update
 from .cn_client import is_cn_platform, resolve_cn_target
+from .cn_url_utils import is_leiniao_url
 from .fota_client import (
     build_channel_release,
     check_tv_fota,
@@ -260,7 +261,7 @@ def run(
         is_cn_target = (
             reg == "cn"
             or is_cn_platform(pid, reg)
-            or (isinstance(primary_url, str) and "leiniao.com" in primary_url)
+            or (isinstance(primary_url, str) and is_leiniao_url(primary_url))
         )
         if is_cn_target:
             cdn_links = cat.get("all_cdn_urls") or (

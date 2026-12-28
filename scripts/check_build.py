@@ -23,7 +23,7 @@ def check_rendering_artifacts(html_content, filename):
         issues.extend([f"Icon: {i}" for i in icons])
 
     # Check for unrendered admonitions
-    admonitions = re.findall(r"(?:^|\s)(?:!!!|\?\?\?)\s+[a0-z]+", stripped_content)
+    admonitions = re.findall(r"(?:^|\s)(?:!!!|\?\?\?)\s+[a-z0-9]+", stripped_content)
     if admonitions:
         issues.extend([f"Admonition: {a}" for a in admonitions])
 

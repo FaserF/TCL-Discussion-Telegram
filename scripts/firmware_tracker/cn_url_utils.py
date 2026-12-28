@@ -44,6 +44,14 @@ def _format_size_str(raw_size: str | int | None) -> str:
     return f"{val:.2f} GB"
 
 
+def is_leiniao_url(url: str) -> bool:
+    """Return True if url's hostname is leiniao.com or a subdomain thereof."""
+    if not url or not isinstance(url, str):
+        return False
+    host = (urlparse(url).hostname or "").lower()
+    return host == "leiniao.com" or host.endswith(".leiniao.com")
+
+
 def _is_official_cdn_host(host: str) -> bool:
     host_l = (host or "").strip().lower().split(":")[0]
     if not host_l:

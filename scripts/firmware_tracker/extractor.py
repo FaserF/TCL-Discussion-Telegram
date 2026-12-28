@@ -12,6 +12,7 @@ import zipfile
 import zlib
 from typing import Any
 
+from .cn_url_utils import is_leiniao_url
 from .fota_client import construct_recovery_cdn_urls
 from .models import ExtractedBuildDetails, PlatformEntry
 from .ota_metadata import parse_ota_metadata_text
@@ -217,7 +218,7 @@ def get_all_candidate_mirrors(platform: str, fw_name: str, build_number: str, de
     if default_url and default_url.startswith("http"):
         mirrors.append(default_url)
 
-    if default_url and "leiniao.com" in default_url:
+    if default_url and is_leiniao_url(default_url):
         return [m for m in mirrors if m and not _is_host_dead(m)]
 
     mirrors.extend(

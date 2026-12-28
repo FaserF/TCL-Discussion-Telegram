@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from .cn_client import is_cn_platform, query_huan_cn_fota, query_leiniao_tdp
+from .cn_url_utils import is_leiniao_url
 from .config import CDN_HOSTS, TV_APP_IDS, TV_APP_KEYS, TV_FOTA_HOSTS, TV_FOTA_PATH
 from .models import ChannelRelease, ExtractedBuildDetails, classify_firmware_release
 
@@ -269,7 +270,7 @@ def build_channel_release(
     pkg_sz = data.get("recovery_pkg_size")
     pkg_md5 = data.get("recovery_pkg_md5")
     pkg_sha = data.get("recovery_pkg_sha256")
-    is_cn = reg.lower() == "cn" or (isinstance(dl, str) and "leiniao.com" in dl)
+    is_cn = reg.lower() == "cn" or (isinstance(dl, str) and is_leiniao_url(dl))
     if data.get("all_cdn_urls"):
         cdn_map = data["all_cdn_urls"]
     elif is_cn:

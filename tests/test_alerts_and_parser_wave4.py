@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -53,7 +55,10 @@ def test_format_size_and_telegram_message_escaping() -> None:
     prod_msg = alerts.format_telegram_message(_sample_entry(is_test=False))
     assert "NEW OFFICIAL FIRMWARE RELEASE" in prod_msg
     assert "&lt;script&gt;" in prod_msg
-    assert "eu.example.com" in prod_msg
+    assert any(
+        (urlparse(u).hostname or "") == "eu.example.com"
+        for u in re.findall(r'https?://[^\s"\'<>]+', prod_msg)
+    )
     assert "DEF" not in prod_msg and "def456" in prod_msg
     assert "0x12345678" in prod_msg
     assert "Android 14" in prod_msg
