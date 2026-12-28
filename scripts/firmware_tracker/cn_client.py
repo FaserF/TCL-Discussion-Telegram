@@ -94,7 +94,7 @@ def compute_huan_sign(
 ) -> str:
     """Computes the HUAN-Sign MD5 digest documented for huan.tv upgrade endpoints."""
     raw = f"{app_key}{request_id}{timestamp}{method.upper()}{path}{xml_body}"
-    return hashlib.md5(raw.encode("utf-8")).hexdigest()
+    return hashlib.md5(raw.encode("utf-8"), usedforsecurity=False).hexdigest()
 
 
 def build_huan_upgrade_xml(

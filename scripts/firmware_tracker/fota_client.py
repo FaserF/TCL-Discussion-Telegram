@@ -25,7 +25,7 @@ def tv_fota_sign(app_key: str, device_id: str, timestamp_str: str) -> str:
     MD5("deviceid=" + deviceid + "&time=" + time + "&" + app_key)
     """
     raw = f"deviceid={device_id}&time={timestamp_str}&{app_key}"
-    return hashlib.md5(raw.encode("utf-8")).hexdigest()
+    return hashlib.md5(raw.encode("utf-8"), usedforsecurity=False).hexdigest()
 
 
 def _single_fota_query(
