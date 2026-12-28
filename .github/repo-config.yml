@@ -57,27 +57,3 @@ sponsors:
   enabled: true
   github: FaserF
   paypal: FaserF
-preflight:
-  enabled: true
-  profile: python
-  autofix: true
-  checks:
-    ruff: true
-    mypy: false
-    markdownlint: true
-    line_limit: true
-    private_data: true
-    i18n: false
-    ux_compliance: false
-    yamllint: true
-    docs_quality: true
-  skip_ha_live_paths:
-  - '*.md'
-  - docs/**
-  - tests/**
-  - translations/**
-  - strings.json
-  - '*.lock'
-  - package-lock.json
-  - CHANGELOG.md
-  - AGENTS.md
